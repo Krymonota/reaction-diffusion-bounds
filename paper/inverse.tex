@@ -1,0 +1,401 @@
+\section{Reconstruction of a monotone autonomous law}\label{reconstruct}
+
+The prescribed source must take the same value whenever the two
+concentrations agree. Pierre and Schmitt recover reactions algebraically
+from explicit profiles in \cite[proof of Lemma~3.2, equations (31) to (35)]{PS23}.
+Here we use the geometry of the two heat potentials. We show that on
+each high product level the reactant decreases strictly from the center
+to a limiting radius at time zero. We then extend the recovered rate
+past both ends of this interval while preserving monotonicity.
+
+Write $u=U_1$ and $v_*=U_a$. The chemical coordinates will be $C_*-u$
+and a vertical translate of $v_*$, after a correction to the source.
+Define
+\[
+ \begin{split}
+ J&=u_x w_a-v_{*,x}w_1,\qquad
+ N_d=q_\tau U_{d,x}-q_x w_d,\\
+ D_d&=w_d+xU_{d,x}=\exp(-\tau)\,\partial_t U_d\big|_r .
+ \end{split}
+\]
+Here $q$ is the physical rate \eqref{forcing} expressed in similarity
+coordinates. The determinant of the map from $(\tau,x)$ to
+$(C_*-u,v_*)$ is $J$. Where this map is invertible, the derivatives
+of $q$ with respect to the two new coordinates are $N_a/J$ and $N_1/J$,
+respectively.
+
+\subsection{Orientation of the state map}
+
+\begin{lemma}\label{orientation}
+For $\tau$ and $\rho$ sufficiently large, including $x=0$ by limits,
+\begin{equation}\label{signs}
+                  w_a>0,\qquad J>0,\qquad N_1>0,\qquad N_a>0 .
+\end{equation}
+In the outer region $x\ge R+1$ one has uniformly as $\rho\to\infty$,
+\begin{equation}\label{outerD}
+                      D_d=\frac{1+o(1)}x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{profiles} gives $w_a>0$. We check the other signs on four
+regions. Near zero we integrate the flux from the center. Near the outer
+edge of the shell the stationary tail gives a lower bound by integrating
+from infinity.
+
+\emph{Center, $0\le x\le R/2$.}
+The exact inner flux identity, valid also on the ball, is
+\begin{equation}\label{fromzero}
+ U_{d,x}=\frac{\int_0^x(w_d(y)-Q(y))\pi_d(y)\dd y}{d x\pi_d(x)} .
+\end{equation}
+The source $Q=R\exp(-\kappa R/2)$ is $o(g_1)$. By Lemma~\ref{profiles},
+$U_{d,x}=(1+o(1)) g_d L_d(x)$, where
+\[
+ L_d(x)=\frac{\Pi_d(x)}{d x\pi_d(x)}
+       =\frac1d\int_0^1 s^{m-1}\exp((1-s)x/d)\dd s .
+\]
+Thus $L_1\ge aL_a$ with $a>1$. It follows that
+$J\ge(\beta+o(1))g_1g_a L_1>0$. Here $q_x=0$ and
+$q_\tau/q=1+O(1/\tau)>0$, giving $N_d>0$.
+
+\emph{Inner side, $R/2\le x\le R-D$.}
+Fix a large $D>2$ before taking $\tau$ large. The integral of $w_d\pi_d$
+up to $x$ is $(1+o(1))g_d$. Indeed this holds up to $R/2$ by the central
+estimate. The remaining invariant tail decreases exponentially in $R$,
+whereas $|w_d|/g_d$ grows at most as a power of $L$ on this interval.
+The substitution in Lemma~\ref{masses} gives
+\[
+             \int_0^x Q\pi_d\le g_d\big(C\exp(-(\kappa-1/d)D)+o(1)\big).
+\]
+Choose $D$ so that this is at most $g_d/2$ for both $d$ at late times.
+Then $U_{d,x}\asym g_d\exp(x/d)x^{-m}>0$. In particular
+$|w_d|/U_{d,x}=o(1)$ and
+\[
+             \frac{|w_1| v_{*,x}}{w_a u_x}
+                       \le C L^C\exp(-\beta x)=o(1).
+\]
+The inner exponential and the bounded derivative of $\psi$ give
+$|q_x|/q=O(1)$ and $q_\tau/q=1+O(1/\tau)$. These prove the signs.
+
+\emph{Main shell, $R-D\le x\le R+1$.}
+Here $\Phi_R\ge c_D/R$. The bump is positive on the compact interval
+$[-D,0]$ in the shifted variable, and the term $1/x$ is fully present
+from zero onwards in that variable. Both first derivatives of $\Phi_R$
+in $R$ and $x$ are bounded by $C_D R$. It follows that
+\[
+          q_\tau/q=1+O_D(R^2/\tau),\qquad |q_x|/q=O_D(R^2).
+\]
+Use the outward flux
+$\partial_x\widetilde U_d=T_d(Q-\partial_\tau\widetilde U_d)$,
+obtained as in \eqref{fluxouter} for $j=0$ without restricting $x$.
+The portion $x+z\in[R+1,R+2]$ of $T_d Q$ alone gives $c_D/R^2$.
+The full term is bounded by $C_D$. For the term involving
+$\partial_\tau\widetilde U_d$ use \eqref{near} on $z\le\tau^2$ and
+the crude polynomial bound beyond it. This costs
+$O_D((g_a+L^2/\tau)/R)$, smaller than every inverse power of $R$.
+By \eqref{correction} the derivative of the smooth correction in $x$
+is $O(\exp(-\tau))$. Thus
+\[
+                       c_D R^{-2}\le U_{d,x}\le C_D .
+\]
+Both $|w_d|$ and $|w_1|/w_a$ are smaller than every inverse power of
+$R$. This proves \eqref{signs} even at the flat edge of the bump.
+
+\emph{Exterior, $x\ge R+1$.}
+First use free potentials and suppress tildes. Equation~\eqref{fluxouter}
+implies
+\[
+          D_d=\mathcal S_d Q+w_d-\mathcal S_d w_d,\qquad
+                 \partial_x w_d=-T_d h_d .
+\]
+The first term is $x^{-1}(1+O(1/x))$. We have
+$\mathcal S_d1=1+O(1/x)$ and $|w_d|=o(1)$ as $\rho\to\infty$.
+For $0\le z\le2\tau^2$ the parameter $\tau-\log(x+z)$ is at least
+$\min(\rho,\tau-2\log\tau)-\log 3$. Thus $h_d=o(1)$ uniformly there
+by Lemma~\ref{profiles}. In the derivative formula, split the integral
+at $\tau^2$ to obtain $|\partial_x w_d(x+z)|\le o(1)/x$ for
+$0\le z\le\tau^2$. The remaining exponential tails are negligible by
+the crude polynomial bounds, even relative to $1/x$ since $x\le\exp(\tau)$.
+Integrating the increments, bounded by $o(1)z/x$ on this interval,
+gives $w_d-\mathcal S_d w_d=o(1)/x$.
+
+On the ball the correction to $D_d$ is $O(\exp(-\rho)/x)$ by
+\eqref{correction}. This proves \eqref{outerD}. Finally,
+\[
+            J=\frac{D_1w_a-D_a w_1}{x}>0,\qquad
+            N_d=\frac{q D_d}{x}>0
+\]
+since $w_1/w_a\to0$ as $\rho\to\infty$ and $q=\exp(\tau)/x$ here.
+\end{proof}
+
+\subsection{Preparing a constant exterior rate}
+
+Where the product is low, a single pair of concentrations might occur at
+several points. We eliminate the need for an inverse there by making the
+source constant. The change occurs only in a short final interval, so it
+has little effect on the potentials. Its effect on their time derivatives
+requires a separate estimate.
+
+First choose thresholds so that the strict comparisons above hold with
+room on
+\[
+            \mathcal D=\{\tau\ge\tau_*,\ \rho\ge\rho_*\},
+\]
+with $\tau_*>\tau_b+1$ and physical radius below $1/2$. In particular
+take $|xD_d-1|\le1/8$, $w_a\ge(7/8)g_a(\rho)$ and
+$|w_1|\le g_a(\rho)/16$ in its exterior $x\ge R+1$.
+Fix $V_*$ larger by at least two than an upper bound for $U_a$ on the
+complement and on both faces of $\mathcal D$. Such a bound exists by
+regularity before the terminal time and boundedness away from the origin.
+
+For a large fixed $\delta$, take a smooth nondecreasing function
+$H_\delta(s)\ge\max(\delta,s)$ equal to $\delta$ for $s\le\delta/2$
+and to $s$ for $s\ge2\delta$. One may convolve $\max(\delta,s)$ with
+an even smooth probability density supported in $[-\delta/4,\delta/4]$.
+Set
+\[
+        A(r)=H_\delta(4/r^2)-4/r^2,\qquad A(0)=0.
+\]
+This is a smooth bounded nonnegative radial function vanishing near the
+origin. Take $\delta$ so large that wherever $4/r^2>\delta/2$, the
+preliminary $U_a$ exceeds $V_*+3$ for all sufficiently late times.
+Indeed in the exterior $\rho>\log(\delta/2)$, and in the interior we
+can take $\tau$ large. Apply Lemmas~\ref{masses} and \ref{profiles}.
+
+Add $\omega(t)A(r)$ to the physical source, where $0\le\omega\le1$ is
+smooth and nondecreasing, zero before $-h$ and one from $-h/2$ onwards.
+Choose $h>0$ small after fixing $\delta$. Let $Z_d$ denote the extra
+heat potential and set $U_d^+=U_d+Z_d$. Use superscripts $+$ on
+$w_d,D_d,J,N_d$ for the corrected potentials, retaining the
+\emph{preliminary} $q$ in $N_d^+$. For $-h\le t\le0$ we have
+\begin{equation}\label{z}
+ \begin{split}
+ 0&\le Z_d\le h\norm{A}_\infty,\qquad \partial_t Z_d\ge0,\\
+ \partial_t Z_d&=\int_{-h}^t S_d(t-s)A\,\omega'(s)\dd s
+                =\omega(t)A+o_h(1).
+ \end{split}
+\end{equation}
+Here $S_d$ is the physical heat semigroup. The derivative formula follows
+by changing to the age variable. The uniform error is at most
+$\sup_{0\le s\le h}\norm{S_d(s)A-A}_\infty$, which tends to zero by
+strong continuity on continuous functions on the closed ball, or on
+bounded uniformly continuous functions on $\R^n$.
+
+For $r\le1/2$ we have $|\partial_r Z_d|\le C_\delta h r$ by radiality
+and a uniform bound on the second derivatives of $S_d(s)A$ for
+$0\le s\le h$. For the latter bound, localize $A$ smoothly near the
+closed interior ball. The remaining data have positive separation,
+so their contribution is exponentially small by the Gaussian bound
+and has bounded derivatives by interior heat estimates. This requires
+no compatibility of $A$ at the sphere.
+
+For $x\le R+1$ the perturbations of $w_d$ and $U_{d,x}$ are
+$O_\delta((1+R)\exp(-\tau))$ when switched on, by \eqref{coords}
+and \eqref{z}. The preceding lower bounds for $w_a,J,N_d/q$ in
+these regions decay at most polynomially in $\tau$, and the coefficients
+multiplying the errors grow at most polynomially. Since $\tau\ge-\log h$
+during the switch, all signs persist for sufficiently small $h$.
+
+On $\mathcal D\cap\{x\ge R+1\}$ the change in $w_d$ is bounded by
+\[
+ C_\delta(\exp(-\tau)+h\exp(-\rho))=o_h(1)g_a(\rho)
+\]
+uniformly for $-h\le t<0$. Indeed $\rho_*\le\rho\le\tau$,
+$\tau\ge-\log h$, and $g_a(\rho)$ has a polynomial lower bound.
+In contrast, the common addition to $xD_d$ need not be small. Write
+$B_0=\exp(-\rho)\omega(t)A(r)\ge0$. Since $x\exp(-\tau)=\exp(-\rho)$,
+\eqref{z} gives
+\[
+ xD_d^+=xD_d+B_0+\exp(-\rho)o_h(1).
+\]
+Before the switch both extra terms vanish. Our thresholds and a sufficiently
+small $h$ give, on $\mathcal D\cap\{x\ge R+1\}$,
+\[
+ \tfrac34+B_0\le xD_d^+\le\tfrac54+B_0,\qquad
+ w_a^+\ge\tfrac34g_a(\rho),\qquad |w_1^+|\le\tfrac18g_a(\rho).
+\]
+It follows that
+\begin{equation}\label{jeta}
+ \frac{x^2 J^+}{g_a(\rho)}
+ \ge \tfrac34(\tfrac34+B_0)-\tfrac18(\tfrac54+B_0)
+ =\tfrac{13}{32}+\tfrac58B_0 .
+\end{equation}
+Also $N_d^+=qD_d^+/x>0$. Fix $h$ small enough that $Z_d\le1$ as well.
+
+For $x\le R+1$ the preliminary source satisfies
+\[
+ q\gtrsim \exp(\tau)\min\{R\exp(-\kappa R/2),1/R\}\longrightarrow\infty
+\]
+uniformly. There $A$ vanishes for late times, and eventually $q>2\delta$.
+Outside this region $q=4/r^2$. Hence on an entire terminal interval
+\begin{equation}\label{actual}
+            q+\omega A=H_\delta(q),\qquad
+      H_\delta(q)>\delta\ \Longrightarrow\ U_a^+>V_*+2 .
+\end{equation}
+Indeed, for the implication in the exterior one must have $4/r^2>\delta/2$.
+
+\subsection{The high-level inverse and both its edges}
+
+Choose $C_*>2+\sup U_1^+$ and put $c=C_*-U_1^+$, $s=U_a^+$.
+Every point with $s>V_*$ lies in $\mathcal D$, since $Z_a\le1$.
+For each fixed $x\ge0$, admissible times in $\mathcal D$ form a
+half-line. At its left endpoint $s<V_*$. By Lemma~\ref{profiles},
+$s\to\infty$ as $\tau\to\infty$, and $w_a^+>0$ throughout.
+Thus every level $s>V_*$ is a single smooth graph
+$\tau=\tau(s,x)$ for $0\le x<\infty$. Along it
+\[
+       \left.\frac{\partial c}{\partial x}\right|_s=-J^+/w_a^+<0.
+\]
+Its image in the reactant coordinate is an interval
+$b_-(s)<c\le b_+(s)$. Define $\mathcal Q(c,s)=q(\tau,x)$ on this
+strip by inversion. Both partial derivatives are strictly positive
+by the corrected determinant and numerator signs.
+
+At the upper edge $x=0$, even radial smoothness gives smooth dependence
+on $(\tau,x)$ up to the boundary, also when $n=1$. The Jacobian is
+nonzero there. Along this graph the rate has derivative
+$q_\tau/w_a^+>0$ in $s$.
+
+For the other edge let $x\to\infty$ on graphs with levels in a fixed
+compact subinterval of $(V_*,\infty)$. Then
+$\tau\ge\rho_*+\log x\to\infty$. No subsequence can satisfy
+$x\le R+1$ since $G_a(\tau)\to\infty$.
+In the exterior a subsequence with $\rho\to\infty$ would give
+$G_a(\rho)\to\infty$. Thus the possible limiting radii stay in a compact
+interval away from zero. The outer face is excluded by the level bound
+there and continuity through $t=0$.
+
+At each fixed $0<r\le2\exp(-\rho_*/2)$ the terminal fast potential
+has strictly negative radial derivative. Indeed
+\[
+        \partial_r U_a^+=\frac2r(D_a^+-w_a^+),
+\]
+where $D_a^+\to0$ by physical smoothness at positive radius, whereas
+$w_a^+\ge(3/4)g_a(\rho)>0$. Every converging sequence of levels therefore
+has a unique limiting radius at its limiting level. The implicit function
+theorem gives a smooth function $r_e(s)$ and hence a smooth
+$b_-(s)=C_*-U_1^+(0,r_e(s))$ in physical coordinates. The edge rate
+$4/r_e(s)^2$ has strictly positive derivative in $s$.
+
+To invert at this edge use physical variables. By \eqref{jeta},
+\[
+ U_{1,r}^+ U_{a,t}^+-U_{a,r}^+ U_{1,t}^+
+       =\frac{2x\exp(\tau)}r J^+\ \ge\ c_1\frac{g_a(\rho)}{r^3}.
+\]
+This bound passes to $t=0$ at each such radius. The corresponding
+numerators are $-q_r U_{d,t}^+>0$, since $q_t=0$, $q_r=-8/r^3$ and
+$U_{d,t}^+\gtrsim 1/r^2$ by the lower bound on $xD_d^+$.
+Locally extend the smooth physical functions across $t=0$
+\cite{Seeley} and apply the ordinary inverse function theorem.
+Restricting back to $t\le0$ gives a smooth inverse up to the lower edge,
+with strictly positive partial derivatives of $\mathcal Q$ there.
+The local extensions need not solve a heat equation beyond time zero.
+
+\subsection{Extension and return to the autonomous equation}
+
+At each edge $c=b(s)$, flatten the graph and extend $\mathcal Q$
+smoothly to a collar past it by local half-space extension \cite{Seeley}
+and a partition of unity. Both partial derivatives and the derivative
+along the edge are positive, so we can take the collar to satisfy
+\begin{equation}\label{collar}
+ \begin{split}
+ &\mathcal Q_c>0,\qquad\mathcal Q_s>0,\qquad\mathcal Q_s+b'\mathcal Q_c>0,\\
+ &\tfrac12\mathcal Q(b(s),s)<\mathcal Q(c,s)<2\mathcal Q(b(s),s).
+ \end{split}
+\end{equation}
+The width may depend on $s$. We now compress the whole exterior
+into this collar without losing either sign.
+
+Let $P$ be smooth and bounded on $[0,\infty)$, equal to the identity
+near zero, with $0<P'\le1$ and $P-zP'$ bounded. For instance integrate
+$\exp(-z\eta_0(z))$ from zero, where $\eta_0$ is smooth, nonnegative,
+zero near zero and one from one onwards. Put $j=1$ at the upper and
+$j=-1$ at the lower edge. For $j(c-b)\ge0$ use
+\[
+        c'=b(s)+j\eta(s)P(z),\qquad z=j(c-b(s))/\eta(s),
+\]
+where $\eta$ is smooth and positive. Then $\partial_c c'=P'>0$.
+The $s$ derivative of $\mathcal Q(c',s)$ is
+\[
+ P'\mathcal Q_s+(1-P')(\mathcal Q_s+b'\mathcal Q_c)
+                  +j\eta'(P-zP')\mathcal Q_c
+\]
+at $(c',s)$. The first two terms form a convex combination of strictly
+positive quantities.
+
+On a compact level interval choose a closed collar of width $d_0>0$
+satisfying \eqref{collar}. Let $\mu>0$ bound $\mathcal Q_s$ and
+$\mathcal Q_s+b'\mathcal Q_c$ from below there, and let $K$ bound
+$\mathcal Q_c$ from above. It suffices that
+\[
+ \eta\norm{P}_\infty<d_0,\qquad
+ |\eta'|K(1+\norm{P-zP'}_\infty)<\mu/2 .
+\]
+On each such interval choose a single positive constant small enough
+for both bounds. Average these constants with a locally finite partition
+of unity subordinate to the interiors of the intervals. The result
+$b_0(s)>0$ is an admissible common bound for $\eta$ and $|\eta'|$,
+since it is at most the largest active constant at $s$.
+On $(V_*,\infty)$ take a locally finite smooth partition of unity
+$\{\varphi_i\}_{i\ge1}$ with compact supports in that open interval.
+In $\eta=\sum_i\epsilon_i\varphi_i$, choose each $\epsilon_i$
+positive and less than
+\[
+ 2^{-i}\frac{\min_{\operatorname{supp}\varphi_i} b_0}
+ {1+\norm{\varphi_i}_\infty+\norm{\varphi_i'}_\infty}.
+\]
+Then both pointwise bounds hold. Since $P$ is the identity near zero
+the composition agrees exactly with the given function near each edge.
+The resulting smooth extension $\overline{\mathcal Q}$ has both derivatives
+positive for every finite $c$ and satisfies
+\begin{equation}\label{edges}
+ \tfrac12\mathcal Q(b_-(s),s)\le\overline{\mathcal Q}(c,s)
+                  \le2\mathcal Q(b_+(s),s).
+\end{equation}
+
+Let $\zeta_1$ be smooth and nondecreasing, zero below $V_*+1$ and one
+above $V_*+2$. Define, with the second term zero below the cutoff,
+\[
+           P_0(c,s)=\delta+\zeta_1(s)
+                           [H_\delta(\overline{\mathcal Q}(c,s))-\delta].
+\]
+This function is nondecreasing in both arguments and at least $\delta$.
+Since $r_e(s)\to0$ as $s\to\infty$ by boundedness away from the origin,
+\eqref{edges} gives strictly positive derivatives for every finite $c$
+at all sufficiently large $s$.
+
+At the center $s=G_a(\tau)+O(1)$ and
+$\log(1+\mathcal Q(b_+(s),s))\le\tau+O(\log R+1)$.
+For $2^k\le\tau<2^{k+1}$, \eqref{dominate} gives $s>H(2^{k+4})$
+for all sufficiently large $k$, since $b_k\to\infty$. The strict
+inequality ensures $B(s)\ge2^{k+4}$ even if $F$ jumps, whereas
+\eqref{edges} gives $\log(1+\sup_c P_0(c,s))\le2^{k+2}$.
+Thus $\sup_c P_0(c,s)\le F(s)$ at large $s$. On the remaining half-line
+this supremum is bounded by \eqref{edges} and the cutoff.
+
+Choose $v_b>1$ so large that $F(v_b-1)$ dominates this latter bound.
+Take a smooth nondecreasing cutoff $\zeta_0$ zero for $v\le v_b-1$
+and one for $v\ge v_b$. Take $h_0(c)$ smooth and nondecreasing,
+positive on $c>0$, equal to $c/2$ near zero and one for $c\ge2$,
+with $\tfrac12\min(1,c)\le h_0(c)\le\min(1,c)$. Blending $c/2$
+into one by a smooth
+nondecreasing cutoff on $[1,2]$ suffices. Define the autonomous law
+\begin{equation}\label{finalrate}
+                 f(c,v)=h_0(c)\zeta_0(v)P_0(c,v-v_b).
+\end{equation}
+Monotonicity of $F$ gives \eqref{sharp}. The derivative assertions of
+Theorem~\ref{main} follow from those for $P_0$, and $h_0(c)/c$ has
+a positive lower bound on each bounded positive strip.
+
+Along the path $c=C_*-U_1^+$, $v=v_b+U_a^+$ the two outer factors are one.
+On the terminal interval from \eqref{actual}, any source value above
+$\delta$ has $s>V_*+2$, where the inverse recovers $q$ and
+$P_0=H_\delta(q)$. At source value $\delta$ the same identity holds if
+$\zeta_1(s)>0$, since then $s>V_*$ and the inverse is defined.
+If $\zeta_1(s)=0$ the law gives $\delta$ directly.
+
+Thus \eqref{system} holds exactly on this interval. Restart at any
+interior time. The data are smooth and bounded, with zero normal
+derivatives on the ball. The reactant stays above two and the product
+diverges at the center as $t\uparrow0$ by \eqref{dominate}. This proves
+the converse of Theorem~\ref{main}.

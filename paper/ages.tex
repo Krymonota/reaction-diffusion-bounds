@@ -1,0 +1,129 @@
+\section{Large ages on the whole space}\label{infinite}
+
+For $t\ge\ee^\ee$ put
+$\Psi(t)=[\log t\,(\log\log t)^m]^\beta$.
+In $\R^n$ the reactant can have infinite total mass. We give two
+sufficient conditions for controlling the contribution from ages above
+one. The first uses decay of the freely diffusing reactant. The second
+uses consumption in a region where the product concentration is high.
+
+\begin{theorem}\label{whole}
+On $\R^n$, under the divergent test of Theorem~\ref{main}, the solution
+is uniformly bounded in time if either of the following holds.
+\begin{enumerate}
+\item The initial reactant satisfies
+$\sup_{t\ge\ee^\ee}\Psi(t)\norm{S_1(t)c_0}_\infty<\infty$.
+\item For $M=\norm{c_0}_\infty>0$, there are constants $K,\vartheta>0$
+such that for all sufficiently small $\delta>0$,
+\begin{equation}\label{floor}
+  \inf_{\delta\le c\le M,\, v\ge\vartheta} f(c,v)
+       \ \ge\ \exp\left(-\frac{K\delta^{-\gamma}}{(\log(1/\delta))^m}\right).
+\end{equation}
+\end{enumerate}
+In particular the first condition holds for bounded
+$c_0\in L^p(\R^n)$ with $1\le p<\infty$. The second holds if
+$f(c,v)\ge k c^\alpha$ on the indicated strip at high $v$, for any
+fixed $k>0$ and $\alpha\ge1$.
+\end{theorem}
+
+\begin{proof}
+It suffices to bound $W_1$ uniformly in $(T,x)$. First we derive a
+comparison for a nonnegative source $g$ satisfying $P_1g\le D$ up to
+time $T$. For $b\ge\ee^\ee$,
+\begin{equation}\label{cutbound}
+ \int_1^b\int_{\R^n}\Ga_{as}(x-y)g(T-s,y)\dd y\dd s
+                       \le C D\Psi(b).
+\end{equation}
+Indeed, extend $g$ by zero to negative times and rescale it to
+\[
+ \widehat g(\tau,z)
+   =b\,g(T-b+b\tau,x+\sqrt b\,z)\indicator_{[0,1-1/b]}(\tau),
+ \qquad 0\le\tau\le1 .
+\]
+Then $P_1\widehat g\le D$ by positivity and heat scaling.
+The rescaled potential has no contribution from ages above one.
+Choose $2^k\in[\log b,2\log b]$, so that $\exp(-2^k)\le1/b$.
+At $(1,0)$ the single term with index $k$ in \eqref{summ} thus bounds
+the left side of \eqref{cutbound} by $CD2^{k\beta}k^{m\beta}$.
+This proves \eqref{cutbound} since $k\asym\log\log b$.
+
+\smallskip
+\noindent\emph{Decay of the initial reactant.}
+A related smoothed comparison appears in Leontev and Ryzhik
+\cite[Lemma~2.1]{LR}. Here we restart the reactant equation at $T/2$.
+The slow potential of the source after that time is bounded by
+$\norm{c(T/2)}_\infty\le\norm{S_1(T/2)c_0}_\infty$.
+For $T/2\ge\ee^\ee$, apply \eqref{cutbound} with $b=T/2$ to this
+restricted source. The first condition bounds the result, and ages
+from $T/2$ to $T$ cost $CM$ by \eqref{block}. Bounded $T$ is covered
+by Section~\ref{positive}. For $c_0\in L^p$ the heat kernel gives
+$\norm{S_1(t)c_0}_\infty\le Ct^{-m/p}\norm{c_0}_p$, as required.
+
+\smallskip
+\noindent\emph{Consumption at high product concentrations.}
+The use of reactant depletion in a hot cylinder follows Leontev and
+Ryzhik \cite[Lemma~3.1 and \S3.2]{LR} and Wang \cite[\S4]{Wang}.
+We choose the cylinder at a single scale determined by the target.
+
+Fix $D_0=\vartheta+C_0 M$ with $C_0$ sufficiently large. If $W_1>D_0$,
+continuity in the lower age limit and $W_T=0$ give $1<b<T$ such that
+$W_b=D_0$. By \eqref{oldshift} the contribution from target ages
+$s\ge2b$ is at least $D_0-CM$ throughout the following cylinder.
+Since the remaining contributions to $v$ are nonnegative, we obtain
+\begin{equation}\label{hot}
+ v\ge\vartheta\quad\text{on}\quad
+ Q=\{(t,z):T-b\le t\le T,\ |z-x|\le\sqrt b\}.
+\end{equation} For $b$ below any fixed threshold, \eqref{block} bounds the
+ages between $1$ and $b$. We may therefore assume that $b$ exceeds
+the thresholds used below.
+
+Set $\delta=A_0/\Psi(b)$ with $A_0$ fixed. Since $\beta\gamma=1$,
+\[
+ \log(1/\delta)\sim\beta\log\log b,\qquad
+ \frac{K\delta^{-\gamma}}{(\log(1/\delta))^m}
+      =\big(KA_0^{-\gamma}\beta^{-m}+o(1)\big)\log b .
+\]
+Choose $A_0$ so that the leading coefficient is strictly below $1/2$.
+For large $b$, \eqref{floor} now gives $q\ge b^{-1/2}$ wherever
+$c\ge\delta$ in $Q$. By \eqref{mass},
+\[
+ |\{c\ge\delta\}\cap Q|\le b^{1/2}\int_Q q\le CM b^{m+1/2},
+ \qquad
+ \frac1{|Q|}\int_Q c\le\delta+CM^2 b^{-1/2}\le C\delta .
+\]
+
+Let $g$ equal $q$ on the last $b/4$ units of time in the ball of
+radius $\sqrt b/4$ about $x$, and zero elsewhere. We claim that
+$P_1g\le C\delta$ everywhere up to $T$. Choose a smooth cutoff
+$0\le\chi\le1$ supported away from the bottom and sides of $Q$,
+equal to one on the last $b/2$ in the ball of radius $\sqrt b/2$.
+By rescaling a fixed cutoff we can take
+$|\nabla\chi|\le Cb^{-1/2}$ and
+$|\partial_t\chi|+|\Delta\chi|\le Cb^{-1}$. Then
+\[
+ (\partial_t-\Delta)(\chi c)
+    =-\chi q+c(\partial_t\chi+\Delta\chi)
+                   -2\operatorname{div}(c\nabla\chi).
+\]
+At points of the smaller cylinder supporting $g$, apply the free
+heat representation, discard $-\chi c\le0$ when solving for
+$P_1(\chi q)$, and move the divergence onto the kernel.
+On the support of the cutoff derivatives, contributing sources are
+separated from the observation point by at least $b/4$ in time or
+$\sqrt b/4$ in space. The kernel and its spatial gradient are bounded
+there by $Cb^{-m}$ and $Cb^{-m-1/2}$. The cutoff derivatives therefore
+give
+\[
+  P_1g\le P_1(\chi q)\le Cb^{-m-1}\int_Q c\le C\delta .
+\]
+Before this time window $P_1g=0$. At an exterior point, projection onto
+the closed ball of radius $\sqrt b/4$ decreases the distance to every
+source point of $g$. The free Gaussian can only increase under this
+projection, which proves the claim on all of $\R^n$.
+
+Apply \eqref{cutbound} to $g$ at cost $C\delta\Psi(b)=CA_0$.
+Ages in $[b/4,b]$ cost $CM$ by \eqref{block}. For ages below $b/4$,
+the sources outside the smaller ball cost $CM$ by \eqref{outeryoung}
+with $\sigma=0$, $z=x$ and $\lambda=1/4$. Adding $W_b=D_0$ gives a
+uniform bound for $W_1$.
+\end{proof}

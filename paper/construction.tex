@@ -1,0 +1,318 @@
+\section{Designing a source when the test converges}\label{construct}
+
+Assume $\calI(F)<\infty$. We seek a nonnegative source whose heat potential
+stays bounded at diffusivity one and diverges at the origin at diffusivity
+$a$. We must also be able to recover the source from the two potentials.
+The first requirement determines how fast a spherical shell moves towards
+the origin. The second determines how we continue its profile beyond the
+shell.
+
+Herrero, Lacey and Vel\'azquez used a contracting source and a frozen
+similarity profile in the formal argument for
+\cite[Proposition~4.2]{HLV}. Here we choose the shell using the full series
+\eqref{series} and add a stationary outer source to control the inverse
+map. We carry out the construction separately on $\R^n$ and on the unit
+ball. The correction at the reflecting boundary changes the potentials
+and can change the resulting law.
+
+\subsection{Choice of scales}
+
+Set the terminal time equal to zero. Write $r$ for the physical radius and
+introduce
+\begin{equation}\label{coords}
+ t=-\exp(-\tau),\qquad x=\frac{r^2\exp(\tau)}4,\qquad
+ \rho=\tau-\log x=-\log(r^2/4).
+\end{equation}
+From now on $x$ is a scalar radial coordinate, with $\rho=+\infty$ at
+$r=0$. Unless indicated otherwise, a $\tau$ derivative holds $x$ fixed.
+The parameter $\rho$ stays constant when we follow a fixed physical point.
+
+For all large $k$, put
+\[
+ A_k=\left(\frac{H(2^{k+4})}{2^{k\beta}k^{m\beta}}\right)^a.
+\]
+The index shift by four leaves the series summable and gives room for the
+envelope estimate in Section~\ref{reconstruct}. Take positive $b_k\to\infty$
+so slowly that $\sum b_k A_k<\infty$. For instance, set $b_k=j$ between
+successive indices at which the remaining mass is at most $2^{-j}$.
+To distribute this mass smoothly over time, set, for $z\ge1$,
+\begin{align}
+ \ell(z)&=(4+z)^{-3/2}
+      +\sum_{k\ge k_0} b_k A_k
+         \exp\left(-\tfrac13\sqrt{1+(z-k\log2)^2}\right),\notag\\
+ L&=\log\tau,\qquad R=R(\tau)=L+m\log L-\log\ell(L).\label{radius}
+\end{align}
+The function $\ell$ is positive, bounded and integrable. It satisfies
+$\ell(z)\ge c b_kA_k$ for $|z-k\log 2|\le2$. Every summand $l$ satisfies
+$|l'|\le l/2$ and $|l^{(j)}|\le C_j l$. Absolute summability gives
+the same bounds for $\ell$.
+The first term in $\ell$ prevents it from becoming too small. Hence, for
+all sufficiently large $\tau$,
+\begin{equation}\label{radiusreg}
+ R=L+O(\log L),\qquad \frac1{2\tau}\le R'\le\frac2\tau,\qquad
+          |R^{(j)}|\le C_j\tau^{-j}\quad (j\ge1).
+\end{equation}
+
+Choose $\kappa>6$ and a smooth function $\phi$ equal to $\exp(\kappa s)$
+for $s\le-2$, positive for $s<1$, and zero for $s\ge1$. Let $\psi$ be
+smooth and nondecreasing, zero for $s\le0$ and equal to $s$ for $s\ge1$.
+Let $\theta$ be a smooth nondecreasing cutoff equal to zero on
+$(-\infty,-1]$ and one on $[0,\infty)$. Define
+\begin{align}
+ \Phi_R(x)&=R\phi\big(\psi(x-R/2)-R/2\big)
+                       +\frac{\theta(x-R)}{x},\label{shape}\\
+ Q(\tau,x)&=\chi(\tau)\Phi_{R(\tau)}(x),\qquad
+                q(t,r)=\exp(\tau)Q(\tau,x).\label{forcing}
+\end{align}
+The quotient is zero at $x=0$. The smooth switch $0\le\chi\le1$ vanishes
+up to a sufficiently large $\tau_b$ and equals one from $\tau_b+1$
+onwards. Set $Q=0$ before the switch, without evaluating $R$ there.
+The profile is constant for $x\le R/2$. For $x\ge R/2+1$ its first term
+is $R\phi(x-R)$. For $x\ge R+1$ after the switch, the physical source
+is exactly $4/r^2$, independent of time.
+
+The location $x=R(\tau)$ corresponds to the physical radius
+$2\exp(-\tau/2)\sqrt{R(\tau)}$. This radius decreases to zero
+by \eqref{radiusreg}, even though $R$ increases. Figure~\ref{fig:shell}
+shows why a fixed positive radius eventually lies in the stationary tail.
+\input{shell}
+
+Let $U_d$ be the heat potential of $q$ with diffusivity $d\in\{1,a\}$
+and zero past, with the Neumann condition on the ball. We use the same
+symbol in physical and similarity coordinates, indicating the variables
+when needed. A change of variables gives
+\begin{equation}\label{OU}
+ U_{d,\tau}=\LL_d U_d+Q,\qquad
+ \LL_d=d\,x\partial_{xx}+(dm-x)\partial_x .
+\end{equation}
+On the full half-line the operator has invariant density $\pi_d$ and
+cumulative distribution $\Pi_d$ given by
+\[
+ \pi_d(x)=\frac{x^{m-1}\exp(-x/d)}{d^m\Gamma(m)},\qquad
+                 \Pi_d(x)=\int_0^x\pi_d(y)\dd y .
+\]
+Indeed $\pi_d\LL_d h=(d x\pi_d h')'$. For either domain use the full
+half-line to define
+\[
+ g_d(\tau)=\int_0^\infty Q(\tau,x)\pi_d(x)\dd x,\qquad
+                       G_d(\tau)=\int_{-\infty}^\tau g_d(s)\dd s .
+\]
+
+\begin{lemma}\label{masses}
+As $\tau\to\infty$, $g_d\sim C_d R^m\exp(-R/d)$, where
+\[
+ C_d=\frac{\int_{-\infty}^1\phi(z)\exp(-z/d)\dd z}{d^m\Gamma(m)}>0,
+ \qquad |g_d^{(j)}|\le C_j g_d\tau^{-j}\quad(j\ge1).
+\]
+In particular
+\begin{equation}\label{scales}
+ g_1\asym\ell(L)/\tau,\qquad
+ g_a\asym\tau^{-1/a}L^{m\beta}\ell(L)^{1/a}.
+\end{equation}
+The function $G_1$ is bounded, $G_a\to\infty$, and for
+$2^k\le\tau<2^{k+1}$ at large $k$,
+\begin{equation}\label{dominate}
+              G_a(\tau)\ge c b_k^{1/a} H(2^{k+4}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The contribution from $x\le R/2+1$ is $O(R\exp(-\kappa R/2))$.
+Above this range substitute $z=x-R$ in the first term of \eqref{shape}.
+After extracting $R^m\exp(-R/d)$ the factor $(1+z/R)^{m-1}$ is uniformly
+bounded on the interval of integration. Dominated convergence gives $C_d$.
+The term containing $\theta$ contributes $O(R^{m-2}\exp(-R/d))$.
+Integrating the absolute values of any fixed number of $R$ derivatives
+gives the same upper bounds, since the negative tail of $\phi$ is
+exponential and the transition intervals have bounded length.
+Now use \eqref{radiusreg} and substitute \eqref{radius} to obtain
+\eqref{scales}.
+
+Since $\dd L=\dd\tau/\tau$, the slow mean is integrable. For the fast
+mean use $[2^{k-1},2^k]$, where $|L-k\log 2|\le\log 2$. Its contribution
+alone is at least $c\,2^{k\beta}k^{m\beta}(b_k A_k)^{1/a}$, giving
+\eqref{dominate}.
+\end{proof}
+
+\subsection{The physical boundary}
+
+Write $\widetilde U_d$ for the free potential and $U_d=\widetilde U_d+E_d$,
+with $E_d=0$ on $\R^n$. On the ball $E_d$ is a radial solution of the
+homogeneous heat equation, smooth up to $t=0$ including the origin.
+We justify this before estimating the profiles.
+
+Subtract from $q$ a smooth radial function equal to $4/r^2$ for
+$r\ge1/8$ and zero near the center, multiplied by $\chi$. This part
+and its derivatives stay bounded through the terminal time. For late
+enough switch-on the remainder is supported on $r<1/4$ and has finite
+absolute space-time integral. The shell contributes at most
+$C\int^\infty\exp(-m\tau)R^{m+1}\dd\tau$. For the stationary tail we need
+\[
+ \int^\infty\exp(-\tau)\int_{2\exp(-\tau/2)\sqrt{R-1}}^{1/4}
+                       r^{n-3}\dd r\dd\tau<\infty .
+\]
+The integrand in $\tau$ is $O(\exp(-\tau/2)/\sqrt R)$ for $n=1$,
+$O((1+\tau)\exp(-\tau))$ for $n=2$ and $O(\exp(-\tau))$ for $n>2$.
+
+At positive spatial separation all derivatives of the Gaussian are
+bounded down to zero lag. Thus the free potential gives smooth normal
+derivative data at the unit sphere up to time zero. Solve the caloric
+Neumann problem with the opposite normal derivative and zero past.
+The smooth switch gives compatibility at the initial time. Splitting
+the history sufficiently late and using the same separation argument
+shows that both potentials are bounded and smooth through $t=0$ outside
+any fixed neighborhood of the origin, uniformly also as $r\to\infty$
+in the whole space.
+
+Near the origin a smooth radial function is smooth in $r^2$, by evenness
+on each line through zero. This applies also in dimension one. With
+$e_d=E_d(t=0,r=0)$ we obtain
+\begin{equation}\label{correction}
+ \begin{split}
+ E_d&=e_d+O(\exp(-\tau)+\exp(-\rho)),\qquad E_{d,x}=O(\exp(-\tau)),\\
+ \partial_\tau^j E_d&=O_j(\exp(-\tau)+\exp(-\rho))\quad(j\ge1),\\
+ (\partial_\tau+x\partial_x)E_d&=O(\exp(-\tau)).
+ \end{split}
+\end{equation}
+
+\subsection{Uniform profile estimates}
+
+Put $w_d=\partial_\tau U_d$ and $h_d=\partial_\tau^2U_d$. We first
+estimate the potentials for polynomially large $x$. To approach the
+terminal time at a fixed positive radius, we must also control $x$
+exponentially large in $\tau$.
+
+\begin{lemma}\label{profiles}
+For fixed $P>0$, uniformly on $0\le x\le\tau^P$ as $\tau\to\infty$,
+\begin{equation}\label{near}
+ U_d=G_d(\tau)+O_P(1),\qquad
+ w_d=g_d(\tau)+O_P(L^2/\tau),\qquad h_d=o(1).
+\end{equation}
+Also $w_d\sim g_d$ on $0\le x\le R/2$. In the exterior $x\ge R+1$
+the same estimates \eqref{near} hold with $\rho$ in place of $\tau$
+and $\log\rho$ in place of $L$ on the right, uniformly as $\rho\to\infty$.
+
+In particular $U_1$ stays bounded. In the interior $x\le R+1$,
+$w_a/g_a(\tau)\to1$ and $w_1/g_a(\tau)\to0$ as $\tau\to\infty$.
+In the exterior the two limits use $g_a(\rho)$ and $\rho\to\infty$.
+Consequently any fixed tolerance in these comparisons holds throughout
+$\tau\ge\tau_*$, $\rho\ge\rho_*$ for sufficiently large thresholds.
+At a fixed positive radius in this set we use these inequalities up to
+the terminal time.
+\end{lemma}
+
+\begin{proof}
+First work on $\R^n$. The semigroup $P_h^d$ of \eqref{OU} without the
+forcing sends $x=|y|^2/2$ to the law of
+\[
+        \tfrac12\left|\exp(-h/2)y+\sqrt{d(1-\exp(-h))}\,Z\right|^2
+\]
+with $Z$ a standard $n$-dimensional Gaussian. For $h\ge1$ the distance
+in total variation from $\pi_d$ is at most
+$C(1+\sqrt x)\exp(-h/2)$. This follows by varying the mean and variance
+in the Gaussian density and then taking the squared norm. We have
+\begin{equation}\label{rep}
+ \widetilde U_d(\tau,x)=\int_0^\infty P_h^d Q(\tau-h,\cdot)(x)\dd h .
+\end{equation}
+The switch makes this a finite integral locally in $\tau$. We may take
+any fixed number of $\tau$ derivatives under the integral. The profile
+gives $\norm{\partial_\tau^j Q}_\infty\le C_j R\tau^{-j}$ after the
+switch. In particular $|\partial_\tau^j\widetilde U_d|\le C_j(1+\tau)^2$
+for all $x$ and $j\ge0$ at late times.
+
+\emph{The centered integral.}
+Subtract $G_d$ in \eqref{rep}. When estimating derivatives we
+differentiate before splitting the integral. For $x\le\tau^P$ the
+portion $h\ge C_P L$
+of the centered integral, including any fixed number of derivatives,
+is smaller than any prescribed inverse power of $\tau$ by taking $C_P$
+large. On $0\le h\le C_PL$ the first two derivatives of the centered
+integral cost $O_P(L^2/\tau)$ and $O_P(L^2/\tau^2)$ respectively.
+For $x\le R/2$ the first bound improves to
+$C_P L^2\exp(-cR)/\tau$ plus the arbitrarily small tail. Indeed the
+displayed Gaussian and the invariant law each give probability at most
+$C\exp(-cR)$ to $x'>3R/4$, since the gap in radial distance is at least
+$c\sqrt R$. For smaller $x'$ the exponential in \eqref{shape} gives the
+same improvement on $\partial_\tau Q(\tau-h,x')$, since
+$R(\tau-h)=R+o(1)$ there. This is $o(g_d)$ even for
+$g_1\gtrsim 1/(\tau L^{3/2})$.
+
+To estimate the undifferentiated integral, freeze $\tau-h$ at $\tau$
+in both terms on $h\le C_PL$. Integrating the first derivative bound
+times $h$ costs $O_P(L^3/\tau)$. Extending the frozen integral to infinity
+by the same Gaussian comparison yields, uniformly on $x\le\tau^P$,
+\begin{equation}\label{frozenapprox}
+ \widetilde U_d(\tau,x)=G_d(\tau)+B_d^*(x)
+                        +O_P(L^3/\tau)+O_P(\tau^{-2}),
+\end{equation}
+where the profile at $R=R(\tau)$ is
+\[
+ B_d^*(x)=\int_0^\infty\big(P_h^d\Phi_R(x)-g_d\big)\dd h,\qquad
+                        \LL_d B_d^*=g_d-\Phi_R .
+\]
+The Gaussian comparison gives convergence and zero invariant mean.
+Integrating the semigroup equation in $h$ gives the differential identity.
+For fixed $R$, the smooth radial function $\Phi_R(|y|^2/2)$ has bounded
+derivatives, and each spatial derivative of its Gaussian average gains a
+factor $\exp(-h/2)$. Thus $B_d^*$ is smooth at $x=0$ and its flux there
+vanishes, since $x\pi_d(x)=O(x^m)$.
+
+\emph{The frozen profile.}
+For a function $l$ and $x>0$ define
+\[
+ T_d l(x)=\frac1{d x}\int_0^\infty \exp(-z/d)(1+z/x)^{m-1}l(x+z)\dd z,
+ \qquad \mathcal S_d=xT_d .
+\]
+Integration of the flux from either end gives
+\begin{equation}\label{fluxfrozen}
+ (B_d^*)'(x)=\frac{\int_0^x(g_d-\Phi_R(y))\pi_d(y)\dd y}{d x\pi_d(x)}
+                 =T_d(\Phi_R-g_d)(x).
+\end{equation}
+Up to $R+1$ the absolute derivative is bounded by
+$C g_d\Pi_d(x)/(d x\pi_d(x))$. For $x\ge1$ use the total invariant mass
+and $\Pi_d(x)\ge\Pi_d(1)$, and for $x<1$ use the inner constant.
+Beyond $R+1$ the second expression gives $C(g_d/x+1/x^2)$.
+By zero mean,
+\[
+ B_d^*(0)=-\int_0^\infty(1-\Pi_d)(B_d^*)'\dd x,\qquad
+ |B_d^*(0)|\le Cg_d(1+\log R).
+\]
+Indeed $(1-\Pi_d)/\pi_d=O(1)$ for $x\ge1$ and $\Pi_d/(x\pi_d)$ stays
+bounded at zero. Integrating the derivative to $R+1$ costs $O(1)$ since
+$g_d\exp(R/d)R^{-m}=O(1)$. The exterior cost up to $\tau^P$ is
+$O_P(g_dL+1/R)$. This proves \eqref{near} for the free potential.
+
+\emph{Fixed physical radius.}
+Take $\tau\ge\tau_b+1$, so that the switch is complete and
+$Q=1/x$ for $x\ge R+1$. Set $V_j=\partial_\tau^j\widetilde U_d$.
+Integrating the flux of \eqref{OU} from infinity gives
+\begin{equation}\label{fluxouter}
+        \partial_xV_j=T_d\big(\indicator_{\{j=0\}}Q-V_{j+1}\big).
+\end{equation}
+The derivative of the flux is integrable by the crude bounds above.
+A nonzero limiting flux would force $V_j$ to be unbounded at fixed
+$\tau$. All positive time derivatives of $Q$ vanish in the exterior.
+For $j=0,1,2$ it follows that
+\begin{equation}\label{transp}
+       |(\partial_\tau+x\partial_x)V_j|\le C(1+\tau)^2/x .
+\end{equation}
+Indeed $\mathcal S_d1=1+O(1/x)$, $\mathcal S_d Q=O(1/x)$ there, and
+\eqref{fluxouter} bounds $|\partial_x V_{j+1}|$ by $C(1+\tau)^2/x$,
+using derivatives through $V_4$. Integrate the difference
+$V_{j+1}(x+z)-V_{j+1}(x)$ against the exponentially decreasing weight.
+
+At fixed large $\rho$ put $s_0=\rho+15\log\rho$. If $\tau\ge s_0$,
+follow $x(s)=\exp(s-\rho)$ from $s_0$ to $\tau$. This path starts at
+$\rho^{15}$ and stays above $R(s)+1$ by \eqref{radiusreg}. The total
+error in \eqref{transp} is bounded by
+\[
+ C\int_{s_0}^\infty(1+s)^2\exp(\rho-s)\dd s=O(\rho^{-13}).
+\]
+At the starting point, or directly when $\tau\le s_0$ and $x\ge R+1$,
+use \eqref{near} with $P=15$. Over $0\le\tau-\rho\le15\log\rho$ the
+change in $g_d$ is $O(g_d(\rho)\log\rho/\rho)$ by Lemma~\ref{masses}.
+The change in $G_d$ is $O(g_d(\rho)\log\rho)=o(1)$.
+This proves the exterior estimates. Equation~\eqref{correction}
+preserves all bounds on the ball. The comparisons for $w_a,w_1$
+follow from \eqref{scales} and the lower bound on $\ell$.
+\end{proof}

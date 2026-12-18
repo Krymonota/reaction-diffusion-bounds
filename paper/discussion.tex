@@ -1,0 +1,165 @@
+\section{What the criterion decides}\label{limits}
+
+The integral in \eqref{test} answers a question about a class of
+reactions. In the convergent case the zero rate and the example
+from Section~\ref{reconstruct} meet the same cap and have different
+outcomes. We give three more comparisons to specify the scope of
+the result.
+
+\subsection{Reversing the diffusivities}
+
+When the product moves more slowly, a direct comparison of kernels
+gives a bound with no growth restriction. This classical argument
+is useful for locating the role of $a>1$. See Collet and Xin~\cite{CX}
+for the whole space and Douaifia and Abdelmalek
+\cite[Theorem~2.1(i)]{DA} for the convex case.
+
+\begin{proposition}\label{favorable}
+For $0<a\le1$ there is $K_a\ge1$ depending only on the diffusivity
+ratio and the domain such that
+\[
+ v(t)+K_a c(t)
+ \le S_a(t)v_0+K_a S_1(t)c_0
+ \le K_a S_1(t)(v_0+c_0).
+\]
+In the whole space or on a convex Neumann domain one may take
+$K_a=a^{-m}$.
+\end{proposition}
+
+\begin{proof}
+It suffices to prove $p_{as}(x,y)\le K_a p_s(x,y)$ for all $s>0$.
+In fact, Duhamel's formula then gives
+$P_a q\le K_a P_1 q=K_a(S_1(t)c_0-c(t))$.
+For $a=1$ the result is immediate. Suppose $a<1$.
+In the whole space compare the two Gaussians. In a convex domain
+Li and Yau's gradient estimate~\cite[Theorem~1.4]{LY} gives
+$\partial_t\log u\ge-m/t$ for positive Neumann heat solutions.
+Thus $t^m u(t,x)$ is nondecreasing. Apply this to
+$u(t,x)=p_{t+\epsilon}(x,y)+\epsilon$ and let $\epsilon\downarrow0$.
+
+For a general smooth bounded domain work on one connected component.
+Its closure has a uniform interior ball condition and a lower bound
+on the second fundamental form. The parabolic Harnack inequality
+of Jiaping Wang~\cite[Theorem~3.1]{JW}, with the same regularization,
+gives constants $P,Q\ge0$ and $A>0$ such that, for $0<s<t$,
+\[
+ p_s(z,y)\le
+ p_t(w,y)(t/s)^P
+ \exp\left(\frac{A\,d_\Om(z,w)^2}{t-s}+Q(t-s)\right).
+\]
+Here $d_\Om$ is the intrinsic distance. For $s\le1$ compare ages
+$as,s$ at one point. For $s\ge1$, the Markov property gives
+\[
+ p_{as}(x,y)\le\sup_z p_a(z,y)
+ \le K_a\inf_w p_1(w,y)\le K_a p_s(x,y).
+\]
+With $D$ the intrinsic diameter, both comparisons allow
+$K_a=a^{-P}\exp(AD^2/(1-a)+Q(1-a))$.
+\end{proof}
+
+\subsection{Two claims of unrestricted boundedness}
+
+The converse in Theorem~\ref{main} conflicts with statements in two
+preprints. We specify the versions and the points of disagreement,
+since the signs and the order of the two equations affect the
+comparison.
+
+In \cite[Theorem~2, equations (4), (8) and (9)]{K23}, take constant
+initial data $u_0=v_0=1$, reactions $-u,u$ and $\mu=C=1$.
+The spatially constant solution
+\[
+                 u=\exp(-t),\qquad v=2-\exp(-t)
+\]
+violates the stated bound $v\le1$ at every positive time.
+In equation (17) there, the two positive parts $U,V$ have separate
+sign factors. When $U=0<V$, the term with index zero keeps the
+positive contribution from the second reaction and loses the
+negative one from the first. The sign asserted after (18) need
+not hold. This elementary example tests the numerical bound.
+For the global existence assertion, the reactions $-f,f$ from
+Theorem~\ref{main} satisfy (4) with $\mu=1$ and give finite-time
+blow-up on the ball.
+
+Lemma~4 of \cite{K24}, used in the proof of Theorem~5 there, infers
+a zero of the reaction from repeated values at different points
+in space and time. On $(0,\pi)$ take
+\[
+                    w(t,x)=2+t+\exp(-t)\cos x .
+\]
+This positive Neumann solution has $w_t-w_{xx}=1$, yet
+$w(t,\arccos(-t\exp t))=2$ for $t=0.1,0.2,0.3$. The spatial point
+changes, so the repetitions need not give an extremum in time.
+
+For comparison with Theorem~10 of the same preprint, put the product
+first and the reactant second. Omit the factor $\zeta_0$ in
+\eqref{finalrate}. This leaves the constructed trajectory unchanged
+since $v\ge v_b$, and $P_0$ is defined even below the cutoff.
+For positive states the first reaction is strictly positive and the
+second strictly negative. They sum to zero and point inward or vanish
+at the axes. Thus (25), (26) and (27) there hold, yet the solution
+from smooth positive data on the ball blows up in finite time.
+These comparisons concern bounded classical solutions up to their
+maximal time. They make no assertion about weak continuation.
+
+\subsection{Prescribing the rate}
+
+At $a=2$ in dimension $n\ge3$, Proposition~\ref{cal} permits the bounds
+\[
+ \min(1,c)\exp((v-C)^2)\le f(c,v)\le \min(1,c)\exp(v^2)
+\]
+at high $v$. The ratio of the two bounds grows as $\exp(2Cv-C^2)$.
+In fact \eqref{edgegap} exhibits an unbounded variation of the rate
+at a fixed product level as that level tends to infinity, even with
+$c$ in a compact subinterval of $(0,\infty)$. A fixed power of $c$
+cannot have this property.
+
+The test therefore leaves a separate problem for
+$c^\alpha\exp(v^2)$ in dimensions $n\ge3$. Even for $\alpha=1$,
+the rate is fixed in advance, so we can no longer construct
+the reaction from prescribed profiles. We address this case
+in a separate manuscript.
+
+Another question concerns the geometry of the vessel. Does every smooth bounded
+reflecting domain admit an autonomous example whenever
+$\calI(F)<\infty$?
+
+\section*{Code and verification}
+
+The \href{https://github.com/Krymonota/reaction-diffusion-bounds}{companion
+repository \texttt{Krymonota/reaction-diffusion-bounds}} contains the
+\TeX{} source, arithmetic checks and Lean files.
+\IfFileExists{./revision.tex}{\input{./revision}\space}{}
+The checks expand polynomial identities used in the energy estimate,
+the change of variables, the extension of the rate and the
+logarithmic exponents.
+
+The Lean theorem \texttt{LogTest.test\_criterion} starts from
+a measurable, eventually positive $B$ comparable to
+$v^\gamma(\log v)^{-p}(\log\log v)^{-\nu}$. It determines when
+\eqref{test} diverges, including equality in \eqref{p} and
+\eqref{twolog}. For $F(v)=\exp(v^2)$ and $a=2$,
+\texttt{LogTest.exponential\_cap} gives the transition at $n=2$
+in Table~\ref{dimensions}. The link from the integral to boundedness
+or blow-up is the analytic argument of Theorem~\ref{main}.
+
+The paper, figures and \TeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The code is licensed under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
+
+\paragraph{Contributions and use of AI.}
+I chose to pursue the mathematical question of how transport and
+reaction constrain one another after it arose in a broader project
+on marine science. I reviewed intermediate results, directed the
+scope of the work, suggested using Lean and asked for independent
+checks and a clearer account of what the result implies for specific rates.
+
+OpenAI Codex, including GPT-6.3 Astra, located prior work, developed
+the arguments and examples, wrote the code and drafted the
+manuscript. Separate runs of Codex checked the proofs, calculations
+and references.
+
+I read the final manuscript and understand the main results and
+the ideas behind the proofs. I did not independently verify every
+proof step, calculation or line of Lean code. I take responsibility
+for the paper.

@@ -1,0 +1,382 @@
+\section{The upper bound at the endpoint}\label{positive}
+
+Write $S_d(t)=\exp(dt\Delta)$ for the heat semigroup with the prescribed
+boundary condition and $p_t(x,y)$ for the kernel of $S_1(t)$. Set
+\[
+ P_d q(t,x)=\int_0^t S_d(t-s)q(s,\cdot)(x)\dd s,\qquad
+ \Ga_t(z)=(4\pi t)^{-m}\exp(-|z|^2/(4t)).
+\]
+On each compact interval of existence the source $q=f(c,v)$ is bounded.
+None of the estimates below depends on this provisional bound.
+Duhamel's formula gives $c=S_1(t)c_0-P_1q$ and $v=S_a(t)v_0+P_aq$.
+With $M=\norm{c_0}_\infty$, $M_0=\norm{v_0}_\infty$ and the chosen
+envelope, we have
+\begin{equation}\label{hyp}
+ 0\le P_1q\le M,\qquad P_aq\le v\le M_0+P_aq,\qquad 0\le q\le F(v).
+\end{equation}
+We assume $M>0$, since otherwise $q=0$.
+
+Fix a target $(T,x)$ in this interval. A source at time $T-s$ has
+\emph{age} $s$ at the target. Extend $q$ by zero to negative times and put
+\[
+ \dd\mu=q(T-s,y)\dd y\dd s,\qquad
+ W_b=W_b(T,x)=\int_{s\ge b}p_{as}(x,y)\dd\mu .
+\]
+We first use the bound on $P_1q$ to estimate $W_b$ at many scales
+simultaneously. The growth assumption will then let us choose just one
+scale at which the younger sources also have bounded potential.
+The constants $C$ in inequalities may change between occurrences
+and depend on $n$, $a$ and the fixed domain. In Gaussian bounds
+we use $D\ge1$ for a variance factor, independent of the prefactor
+$C$. We may enlarge $D$ by changing $C$.
+
+\subsection{Energy and local mass}
+
+\begin{lemma}\label{energy}
+Let $0\le g\le q$ be measurable on the time interval $[0,T]$.
+In $\R^n$ assume also that $g$ has bounded spatial support. Then
+\begin{equation}\label{energyid}
+                         \int gP_ag\le aM\int g ,
+\end{equation}
+where both integrals are over the full spatial domain and $0<t<T$.
+For $0<b\le1$ and $L\ge0$,
+\begin{equation}\label{mass}
+ \int_{0<s\le b,\,|x-y|\le L\sqrt b}\dd\mu
+                  \le CM(1+L)^n b^m .
+\end{equation}
+In $\R^n$ this mass estimate holds for every $b>0$. On a bounded domain
+the total source mass up to $T$ is at most $M|\Om|$.
+\end{lemma}
+
+\begin{proof}
+Set $u_d=P_dg$. Testing its equation against $u_d$ gives
+\[
+ E_d=\int gu_d=\tfrac12\norm{u_d(T)}_2^2+d\int|\nabla u_d|^2 .
+\]
+Test each equation against the other solution and add. This gives
+\[
+ E_1+E_a=\int u_1(T)u_a(T)+(1+a)\int\nabla u_1\cdot\nabla u_a
+         \le\frac{1+a}{\sqrt a}\sqrt{E_1E_a}.
+\]
+Indeed, apply Cauchy--Schwarz to the pairs
+$(u_d(T)/\sqrt2,\sqrt d\,\nabla u_d)$, using $2\le(1+a)/\sqrt a$
+for the terminal terms. Squaring yields
+$(aE_1-E_a)(E_1-aE_a)\le0$, so $E_a\le aE_1$ since $a>1$.
+Now $u_1\le P_1q\le M$ gives \eqref{energyid}.
+These identities extend from smooth sources by $L^2$ approximation.
+Restricting the source leaves the heat operator on the full domain.
+
+The Neumann kernel is symmetric and conserves mass. On a smooth bounded
+domain it satisfies
+\[
+  p_s(x,y)\le C\Ga_{Ds}(x-y),\qquad 0<s\le1 .
+\]
+This follows from Choulli, Kayser and Ouhabaz
+\cite[Theorem~1.1]{CKO}. Indeed, balls of radius $r\le1$
+centered in the closure meet the domain in volume at least $c_\Om r^n$,
+and the polynomial prefactor in their bound can be absorbed into a
+wider Gaussian. At positive times the kernel is continuous up to the
+boundary, so the estimate there follows by taking limits from the
+interior. In free space the estimate holds at all ages.
+
+Integrate $P_1q(T,\cdot)$ over the intersection of the domain with
+the ball of radius $(L+C_0)\sqrt b$ about $x$. For each source point in
+\eqref{mass}, the Gaussian tail bounds the escaping kernel mass by
+$1/2$ if $C_0$ is large enough. The integral is at most $M$ times the
+volume of this ball. This proves \eqref{mass}. Integration over the
+whole bounded domain gives the total mass bound.
+\end{proof}
+
+A consequence used below is
+\begin{equation}\label{block}
+ \int_{b/\ee<s\le b}\Ga_{Ds}(x-y)\dd\mu\le CM
+                              \qquad(D\ge1)
+\end{equation}
+for the same range of $b$, uniformly in $D$. Indeed, on the annulus
+$j\sqrt{Db}\le|x-y|<(j+1)\sqrt{Db}$, \eqref{mass} gives the bound
+\[
+ CM D^{-m}\big(1+(j+1)\sqrt D\big)^n\exp(-j^2/4).
+\]
+Since $2m=n$, the sum over $j\ge0$ is bounded independently of $D$.
+
+\subsection{The leading Gaussian terms at the boundary}
+
+The exponent in the Gaussian comparison determines the power in the
+growth test. Douaifia and Abdelmalek \cite[Remark~3.3 and Lemma~3.4]{DA}
+allow a small loss in this exponent in the strict power range. At the
+endpoint we retain the exact Gaussians and estimate the error separately.
+In $\R^n$ we simply have $p_s(x,y)=\Ga_s(x-y)$.
+
+\begin{lemma}\label{images}
+On a smooth bounded domain let $\chi_y$ indicate a sufficiently small
+fixed inner normal tube of the boundary. For $y$ in this tube let $y^*$
+be its normal reflection. Then for $0<s\le1$,
+\begin{equation}\label{reflect}
+ \left|p_s(x,y)-\Ga_s(x-y)-\chi_y\Ga_s(x-y^*)\right|
+                        \le C\sqrt s\,\Ga_{Ds}(x-y).
+\end{equation}
+The reflected term is omitted outside the tube. No convexity assumption
+is needed.
+\end{lemma}
+
+\begin{proof}
+Start with interior points $x,y$. In the tube write $y=P-d\nu(P)$
+and $y^*=P+d\nu(P)$, where $\nu$ is the outward unit normal.
+The distance from $y^*$ to the closed domain is $d$, so
+$|x-y|\le3|x-y^*|$. For $z$ on the boundary, smoothness and compactness give
+\[
+ |(z-P)\cdot\nu(z)|+|(z-P)\cdot\nu(P)|\le C|z-P|^2 .
+\]
+Thus both $|z-y|^2$ and $|z-y^*|^2$ are comparable to $|z-P|^2+d^2$
+in a sufficiently small tube, and they differ by at most $Cd|z-P|^2$.
+
+Let $K_h(z,y)$ be the sum of the free kernels in \eqref{reflect}.
+In its outward derivative the terms containing $d\,\nu(P)\cdot\nu(z)$
+multiply a difference of Gaussians. Applying the mean value theorem to
+the exponential gives
+\[
+ |\partial_{\nu_z}K_h(z,y)|
+ \le C\left(\frac{|z-P|^2}{h}+\frac{d^2|z-P|^2}{h^2}\right)
+                 \Ga_{Dh}(z-y)
+ \le C'\Ga_{D'h}(z-y).
+\]
+Outside the tube the single Gaussian satisfies the last bound by the
+fixed distance of $y$ from the boundary.
+
+Differentiate $\int_\Om p_{s-h}(x,z)K_h(z,y)\dd z$ in $h$.
+Green's formula and the Neumann condition give
+\[
+ K_s(x,y)-p_s(x,y)
+ =\int_0^s\!\!\int_{\partial\Om} p_{s-h}(x,z)
+                          \partial_{\nu_z} K_h(z,y)\dd S_z\dd h .
+\]
+At $h=0$ only the direct kernel contributes initial mass in the domain.
+To justify integration up to both endpoints, use the preceding Gaussian
+bounds with a common enlarged variance. Their product factors as
+$\Ga_{Ds}(x-y)$ times a Gaussian in $z$ of time $Dh(s-h)/s$.
+Its surface integral is at most $C[h(s-h)/s]^{-1/2}$, since a ball of
+radius $r$ meets the boundary in surface measure at most $Cr^{n-1}$.
+For $n=1$ use counting measure. Since
+$\int_0^s[h(s-h)/s]^{-1/2}\dd h=\pi\sqrt s$, this proves
+\eqref{reflect}.
+Boundary values follow by continuity.
+\end{proof}
+
+For fixed $a>1$ the same comparison at time $as$ holds up to $s=1$
+with adjusted constants. On $1/a\le s\le1$ all kernels are bounded
+and the error bound follows by compactness.
+
+\subsection{Summability over ages}
+
+Assume $W_1\le A$ uniformly over the targets under consideration.
+On a bounded domain one can take $A=CM|\Om|$ by the mass bound and
+the semigroup property at ages above one. In $\R^n$ one may take
+$A=CM(1+\log_+T_0)$ for $T\le T_0$ by \eqref{block}.
+Section~\ref{infinite} gives conditions for a bound independent of $T_0$.
+
+\begin{lemma}\label{sumlemma}
+For every such target,
+\begin{equation}\label{summ}
+       \sum_{k\ge1}\left(\frac{W_{\exp(-2^k)}}{2^{k\beta}k^{m\beta}}\right)^a
+                             \le C (M+A)^a .
+\end{equation}
+Only the slow potential bound $P_1q\le M$ and the stated bound on
+$W_1$ are needed for a nonnegative source.
+\end{lemma}
+
+\begin{proof}
+By homogeneity take $M=1$. We add the term $W_1$ at the end.
+For $k\ge1$ put $N=2^k$ and let
+$J_k=[\exp(-N),\exp(-N/2))$. This group contains $N/2$ unit intervals
+in $-\log s$. Write $I_k=\int_{s\in J_k}p_{as}(x,y)\dd\mu$ and set
+\[
+ \eta_k=2^{-k}+\int_{s\in J_k}K_s(x,y)\dd\mu ,
+\]
+using just the free kernel for $K_s$ in $\R^n$.
+On a unit logarithmic interval with upper age $b$, \eqref{block} bounds
+the integrated error in \eqref{reflect} by $C\sqrt b$. Summing gives
+$\sum_k \eta_k\le C$ by disjointness and $P_1q\le1$.
+The corresponding error for the fast kernel on $J_k$ is at most
+$C\exp(-N/4)$.
+
+We split each Gaussian according to distance, as in the cone
+decomposition of Wang \cite[Proposition~2.1]{Wang}. Here the splitting
+radius depends on the slow potential in the group. For either $z=y$
+or $z=y^*$ put $\xi=|x-z|^2/(4s)$. For $R\ge a$ we have
+\[
+ \Ga_{as}(x-z)\le
+ \begin{cases}
+ a^{-m}\exp(\beta R)\Ga_s(x-z), & \xi\le R,\\
+ C R^m\exp(-R/a)\Ga_{Rs}(x-z), & \xi>R .
+ \end{cases}
+\]
+Indeed the ratio in the second line is
+$(R/a)^m\exp[-(1/a-1/R)\xi]$ before estimation.
+By \eqref{block} the wider Gaussian costs at most $C$ per unit
+logarithmic interval. For the image use
+$\Ga_{Rs}(x-y^*)\le 9^m\Ga_{9Rs}(x-y)$.
+Consequently
+\[
+ I_k\le C\left(\exp(\beta R)\eta_k+N R^m\exp(-R/a)+\exp(-N/4)\right).
+\]
+To balance the first two terms, put $U=\log(N/\eta_k)$ and
+$R=U+m\log U$. For all sufficiently large $k$, the bounds
+$2^{-k}\le \eta_k\le C$ give $R\asym U\asym k$ and $R\ge a$. Then
+\[
+ \exp(\beta R)\eta_k=N^\beta U^{m\beta}\eta_k^{1/a},
+ \qquad NR^m\exp(-R/a)\asym N^\beta U^{m\beta}\eta_k^{1/a}.
+\]
+The lower bound on $\eta_k$ also absorbs the exponentially small error.
+Hence
+\begin{equation}\label{group}
+                   I_k\le C N^\beta k^{m\beta} \eta_k^{1/a}.
+\end{equation}
+Increasing $C$ covers the finitely many early groups by \eqref{block}
+and the coarse Gaussian estimate.
+
+The ages between $\ee^{-1}$ and $1$ cost at most $C$. Thus
+\[
+ \frac{W_{\exp(-2^k)}-W_1}{2^{k\beta}k^{m\beta}}
+ \le C2^{-k\beta}+C\sum_{i=1}^k 2^{-(k-i)\beta} \eta_i^{1/a}.
+\]
+Since $\sum_i \eta_i\le C$ and $(2^{-j\beta})_{j\ge0}\in\ell^1$,
+Young's convolution inequality bounds the right side in $\ell^a$.
+Restoring the factor $M$ gives a bound of $CM$ for the norm of the
+left side. The normalized $W_1$ term has norm at most $CA$, proving
+\eqref{summ}.
+\end{proof}
+
+\subsection{How far can the older potential vary?}
+
+We will compare nearby points with the same target $(T,x)$.
+Let $0<b\le1/4$, $0\le\sigma\le b$, $t=T-\sigma\ge0$ and
+$|z-x|\le\sqrt b$. Then
+\begin{equation}\label{oldshift}
+ \left|\int_{s\ge2b}p_{a(s-\sigma)}(z,y)\dd\mu-W_b(T,x)\right|
+ \le CM .
+\end{equation}
+In $\R^n$ the estimate holds for every $b>0$.
+
+Indeed, the omitted target ages $[b,2b]$ cost at most $CM$ by
+\eqref{block} and the coarse Gaussian bound. For $2b\le s\le1$ compare
+the two kernels using \eqref{reflect}. The direct and reflected source
+locations stay fixed as the observation point moves. Along the segment
+from $(T,x)$ to $(t,z)$ the ages lie between $s/2$ and $s$.
+The spatial and time derivatives of a free kernel at these ages cost
+at most $Cs^{-1/2}\Ga_{Ds}(x-y)$ and $Cs^{-1}\Ga_{Ds}(x-y)$,
+respectively. Here we used the displacement bound $\sqrt b\le\sqrt s$
+and $|x-y|\le3|x-y^*|$ for the image. Only the free terms are
+differentiated, so the segment may leave the domain. The two errors
+in \eqref{reflect} cost at most $C\sqrt s\,\Ga_{Ds}(x-y)$. The total
+pointwise difference is therefore bounded by
+\[
+ C\left(\sqrt{b/s}+b/s+\sqrt s\right)\Ga_{Ds}(x-y).
+\]
+Each of these three factors has a bounded sum over unit logarithmic
+intervals between $2b$ and $1$, so \eqref{block} applies. On a bounded
+domain the remaining ages $s\ge1$ cost $CM$ by the total mass bound,
+since $s-\sigma\ge3/4$. In free space the derivative estimates apply
+for all $s\ge2b$, with no $\sqrt s$ error. This proves \eqref{oldshift}.
+
+A spatial gap also gives a bound when the age at the new point
+approaches zero. For any fixed $\lambda>0$,
+\begin{equation}\label{outeryoung}
+ \int_{\substack{\sigma<s\le b\\ |z-y|\ge\lambda\sqrt b}}
+       p_{a(s-\sigma)}(z,y)\dd\mu\le C_\lambda M
+\end{equation}
+in the same range of $b$. Indeed, maximizing the Gaussian over lags in
+$(0,b]$ at this separation gives
+$C_\lambda b^{-m}\exp(-|z-y|^2/(Cb))$. Summing over annuli of width
+$\sqrt b$ about $z$ gives \eqref{outeryoung} by \eqref{mass} at $(T,z)$.
+
+\subsection{Excluding a large contribution from recent sources}
+
+Here the condition $q\le F(v)$ enters. A short time interval limits
+the contribution from points where $v$ is moderate. Where $v$ is
+large, the source must sustain a large potential of its own.
+The energy estimate then forces the mass of that source to decrease
+on nested cylinders.
+
+\begin{lemma}\label{exclude}
+For fixed $M,M_0,a,n$ and domain there are constants $L_*,C$ such that
+if $0<b\le1/4$ and
+\[
+       L\ge L_*,\qquad W_b\le L/4,\qquad bF(L)\le1 ,
+\]
+then $P_aq(T,x)\le W_b+C$. The constants are independent of the bound
+on $W_1$.
+\end{lemma}
+
+\begin{proof}
+Write $\cyl(r)=\{T-rb<t\le T,\ |z-x|<r\sqrt b\}$, intersected with
+the spatial domain and $t>0$. At any point in $\cyl(3/4)$ the
+contribution from outside $\cyl(1)$ is at most $W_b+CM$.
+Indeed, \eqref{oldshift} covers target ages $s\ge2b$. At ages
+$b\le s\le2b$ the lag at the new point is at least $b/4$, so the
+coarse Gaussian bound and \eqref{mass} give $CM$. For younger exterior
+sources use \eqref{outeryoung} with $\lambda=1/4$.
+
+Inside $\cyl(1)$ keep only the source $g=q\indicator_{\{v\ge L\}}$,
+setting it to zero outside. The discarded part in the cylinder
+contributes at most $bF(L)\le1$ since the heat semigroup preserves
+constants. Put
+\[
+ r_i=\tfrac12+2^{-i-1},\qquad g_i=g\indicator_{\cyl(r_i)},\qquad
+ \mu_i=\int g_i,\qquad \theta=2aM/L .
+\]
+By \eqref{mass}, $\mu_0\le CMb^m$. We prove by induction that
+$\mu_i\le\theta^i\mu_0$. Take $L_*\ge 2^{n+2}aM$ so that
+$2^n\theta\le1/2$.
+
+Assume the bound through $i$. For a point in $\cyl(r_{i+1})$ and a
+contributing source in the shell of $g_j-g_{j+1}$ with $0\le j<i$,
+the time separation is at least $2^{-j-3}b$ or the spatial separation
+is at least $2^{-j-3}\sqrt b$, since $r_{j+1}-r_{j+2}=2^{-j-3}$.
+The time gap bounds the kernel by $C2^{mj}b^{-m}$. With a spatial gap,
+maximizing over the lag gives $C2^{nj}b^{-m}$. The shells together
+therefore contribute at most
+\[
+ Cb^{-m}\sum_{j<i}2^{nj}\mu_j
+ \le CM\sum_{j<i}(2^n\theta)^j\le CM .
+\]
+Almost everywhere on $\{g_{i+1}>0\}$ we have $v\ge L$. Subtracting
+the initial term, the exterior sources, the discarded part and the
+preceding shells in \eqref{hyp} gives
+\[
+ P_a g_i\ge L-M_0-W_b-CM-1\ge L/2
+\]
+after increasing $L_*$. Since $0\le g_{i+1}\le g_i$,
+Lemma~\ref{energy} gives
+\[
+ \tfrac L2\mu_{i+1}\le\int g_{i+1}P_ag_i\le\int g_iP_ag_i\le aM\mu_i .
+\]
+This proves the induction. The intersection of the cylinders now has
+zero $g$-mass. At the target the same geometric sum bounds the
+contribution from all the shells. Adding the exterior and discarded
+parts proves the claim.
+\end{proof}
+
+\subsection{Completion of the upper bound}
+
+Set $b_k=\exp(-2^k)$ and $L_k=\tfrac12 H(2^{k-1})$. For all sufficiently
+large $k$ we have $L_k\ge L_*$ and $B(L_k)<2^{k-1}$, since
+$L_k<H(2^{k-1})$. Thus $b_kF(L_k)\le1$ even if $F$ has jumps.
+When \eqref{test} diverges, shifting the index in \eqref{series} gives
+\[
+ \sum_{k\gg1}\left(\frac{L_k}{2^{k\beta}k^{m\beta}}\right)^a=\infty .
+\]
+Choose a finite consecutive set of these indices for which the sum
+exceeds $4^a$ times the upper bound in \eqref{summ}. At each target
+at least one of the chosen indices satisfies $W_{b_k}\le L_k/4$,
+since otherwise \eqref{summ} would fail. Lemma~\ref{exclude} gives
+$P_aq(T,x)\le L_k/4+C$. The index can vary with the target, but the
+finite set is fixed.
+
+The resulting bound on $v$ is independent of the provisional source
+norm. If the maximal time were finite, we could restart at a regular
+time close enough to it. The uniform bound gives a common positive
+lifespan for the restarted solutions, extending the solution past
+that time. This proves the first implication of
+Theorem~\ref{main} on bounded domains and on each finite time interval
+in $\R^n$. In the latter case the bound is uniform for all time
+whenever the estimate on $W_1$ is independent of the time horizon.

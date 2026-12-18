@@ -1,0 +1,234 @@
+\section{Can a finite stock produce an infinite peak?}
+
+Consider a closed vessel in which one substance turns into another.
+Both diffuse. If they diffuse at the same speed, their sum solves the
+heat equation and neither concentration can exceed the initial maximum
+of the sum. Now double the diffusivity of the product. The answer can
+now depend on the dimension of the vessel.
+
+Let $c$ denote the concentration of the reactant and $v$ that of the
+product. In units in which the first diffusivity is one, the equations are
+\begin{equation}\label{system}
+ c_t=\Delta c-f(c,v),\qquad v_t=a\Delta v+f(c,v).
+\end{equation}
+We take $a>1$ and work on a smooth bounded domain $\Om\subset\R^n$
+with zero normal derivatives, or on $\R^n$, with $n\ge1$.
+On a bounded domain the spatial integral of $c+v$ is constant.
+The maximum principle gives $0\le c\le M=\norm{c_0}_\infty$.
+To control $v$ we must compare how the two heat equations propagate
+the same conversion at different speeds.
+
+Here is one consequence of the comparison. Suppose $a=2$ and the
+rate grows at most like $\exp(v^2)$ for bounded $c$. In one or two
+dimensions every such rate gives a uniform bound on a bounded
+vessel. In three dimensions we can choose a rate under that cap for
+which $v$ becomes infinite at the center of a ball in finite time.
+The reactant remains available even there. The distinction between
+an upper bound on the rate and an exact formula for it matters
+throughout this paper.
+
+\subsection{The growth test}
+
+Let $c_0,v_0$ be bounded, measurable and nonnegative. Assume $f$ is
+nonnegative and locally Lipschitz on the closed positive quadrant
+and $f(0,v)=0$. An \emph{envelope} $F$ is a finite, nonnegative,
+nondecreasing function on $[0,\infty)$, unbounded at infinity.
+It may have jumps. On each strip $0\le c\le M$ suppose that
+\begin{equation}\label{strip}
+                  f(c,v)\le C_M(1+F(v)).
+\end{equation}
+Only the strip reached from the initial data enters the estimates.
+Write
+\[
+ m=\frac n2,\qquad \beta=1-\frac1a,\qquad \gamma=\frac1\beta,\qquad
+ B(v)=\log(1+F(v)).
+\]
+Starting far enough out that $B(v)>\ee$, put
+\begin{equation}\label{test}
+           \calI(F)=\int^\infty
+        \left(\frac{v}{B(v)(\log B(v))^m}\right)^{a-1}\dd v .
+\end{equation}
+
+\begin{theorem}[Universal growth test]\label{main}
+If $\calI(F)=\infty$, every solution of \eqref{system}
+under \eqref{strip} is global and uniformly bounded in time on each
+fixed smooth bounded Neumann domain. On $\R^n$ it is global and
+bounded on every finite time interval.
+
+If $\calI(F)<\infty$, on the unit ball with Neumann boundary conditions
+and, separately, on $\R^n$, there are smooth bounded nonnegative data
+and a smooth autonomous law satisfying
+\begin{equation}\label{sharp}
+        0\le f(c,v)\le \min(1,c)F(v)
+\end{equation}
+for which $c$ stays bounded and bounded away from zero while
+$v(t,0)\to\infty$ at a finite time. The law can be chosen nondecreasing
+in both arguments, with $f_c,f_v>0$ for all $c>0$ and all sufficiently
+large $v$. On each bounded $c$-strip it then also satisfies
+$f(c,v)\ge k_M c$ at high $v$, for some $k_M>0$.
+\end{theorem}
+
+The second part disproves a guarantee over all domains by using a ball.
+It does not prescribe the domain or the rate in advance.
+For uniform bounds over infinite time on $\R^n$, Theorem~\ref{whole}
+gives two sufficient conditions, one on the initial reactant and one
+on the rate.
+
+We use mild solutions bounded on compact subintervals of their
+lifetime. For clarity, one can truncate the rate on a rectangle
+larger than the range of the initial data. Add a common linear damping
+to the two heat operators and compensate for it in the source terms.
+Since $f(0,v)=0$, a damping coefficient above the Lipschitz constant
+on the rectangle makes both new sources nonnegative there. The
+integral equations give a contraction on bounded functions taking
+values in the rectangle for a short time. This works for measurable
+data because it does not require norm continuity of the heat evolution
+at zero. The time step depends only on the rectangle and the rate
+there, which gives continuation as long as both concentrations stay
+bounded. At positive times heat regularization gives local H\"older
+continuity and then classical solutions up to the smooth boundary.
+
+\begin{corollary}[The logarithmic correction]\label{crit}
+Suppose $B(v)\asym v^\gamma/(\log v)^p$ at infinity, where
+$\asym$ means bounds above and below by fixed positive multiples.
+The guarantee on all smooth bounded Neumann domains holds precisely for
+\begin{equation}\label{p}
+                         p\ge m-\frac1{a-1}.
+\end{equation}
+For $a=2$ and $\alpha\ge1$, the rate $c^\alpha\exp(v^2)$ therefore
+gives uniform bounds in dimensions one and two, also on $\R^n$.
+\end{corollary}
+
+\begin{proof}
+The integrand is comparable to
+$v^{-1}(\log v)^{(p-m)(a-1)}$. In the stated example $p=0$, and
+the power of $c$ satisfies the second condition of Theorem~\ref{whole}.
+\end{proof}
+
+For $B(v)\asym v^b$, the two strict ranges are simpler.
+The integral diverges for $0<b<\gamma$ and converges for $b>\gamma$.
+At equality even a second logarithm can matter. Suppose that
+$B(v)\asym v^\gamma(\log v)^{-p}(\log\log v)^{-\nu}$ and
+$p=m-1/(a-1)$. The substitution $s=\log\log v$ reduces
+\eqref{test}, up to constant factors, to
+$\int^\infty s^{\nu(a-1)}\dd s$. It diverges exactly when
+\begin{equation}\label{twolog}
+                         \nu\ge-\frac1{a-1}.
+\end{equation}
+The integral tests at both endpoints are also checked in Lean.
+Table~\ref{dimensions} gives the first transition for $a=2$.
+
+\begin{table}[htbp]
+\centering
+\caption{The cap $\exp(v^2)$ with product diffusivity two.
+The test integrals omit fixed factors. The last column gives the conclusion of the integral test for
+the specified rate with $\alpha\ge1$. All statements refer to
+smooth bounded reflecting domains.}
+\label{dimensions}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Dimension & Integral at infinity & All rates under the cap
+  & $c^\alpha\exp(v^2)$\\
+\midrule
+$1$ & $\int \dd v/(v\sqrt{\log v})$ & Bounded & Bounded\\
+$2$ & $\int \dd v/(v\log v)$ & Bounded & Bounded\\
+$n\ge3$ & $\int \dd v/(v(\log v)^{n/2})$ & Blow-up possible & No conclusion\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Earlier results and the question at equality}
+
+The two heat potentials are familiar from thermal ignition
+models~\cite{CX,HLV}. In the whole space Leontev and Ryzhik
+\cite[Theorem~1.1 and Lemma~2.1]{LR} used the loss of reactant
+to control product reactions with subexponential growth. Wang
+\cite[Theorem~1.1 and Sections~2--4]{Wang} obtained a uniform bound
+for product reactions with growth below the critical power
+in the exponential, using a split of the source and an iteration in
+regions of high temperature. Both results concern $f(c,v)=c\,g(v)$
+with $\liminf_{v\to\infty}g(v)>0$. Douaifia and Abdelmalek
+\cite[Theorems~2.1 and 2.3, Section~7]{DA} treated general upper
+bounds on strips in smooth bounded convex domains. Their heat
+potential estimate yields the strict range $b<\gamma$ and they
+leave the endpoint open. Their integral criterion in
+\cite[Theorem~5.1]{DAlyap} tests the existence of Lyapunov
+densities. Here the question is when the solutions themselves
+stay bounded for every rate under the cap.
+
+The construction in the other direction also has precedents.
+Herrero, Lacey and Vel\'azquez
+\cite[pp.~220--221 and Proposition~4.2]{HLV} used a contracting
+shell, a Gaussian projection and a frozen profile in their analysis
+of ignition. Their proposed separated rate in (4.50) and (4.51)
+has a sharply localized reactant factor and double exponential
+growth in temperature. Our construction allows the dependence
+on the two concentrations to be coupled. It leaves that specific
+proposal open.
+
+Pierre and Schmitt~\cite{PS,PS23} constructed blow-up examples under
+mass dissipation. In particular, they recovered reactions from given
+profiles in \cite[proof of Lemma~3.2, equations (31)--(35)]{PS23}.
+Their Neumann examples in \cite[Theorem~2.3]{PS23} allow dependence
+on time and position. Tanaka~\cite[Theorem~1.3]{Tanaka} obtains
+finite-time blow-up in one space dimension with exact mass conservation.
+His construction uses a reversible network of fourteen species with
+detailed balance.
+
+Here one nonnegative function of the two
+concentrations acts with opposite signs in the two equations.
+It must respect a prescribed envelope while the donor stays bounded
+and strictly positive. In dimension one, the positive reaction in
+our examples exceeds the polynomial growth condition (A4) of
+Yang et al.~\cite[Theorem~1.1]{Yang}.
+
+Pierre~\cite[Section~7, Problem~3]{Pierre} asks in particular about
+$c^\alpha\exp(v^2)$. Section~\ref{calibrate} shows how close the
+constructed law can come to that form on a logarithmic scale.
+Section~\ref{limits} explains the remaining gap and compares the
+examples with two preprints that state unrestricted bounds.
+
+\subsection{Why the same test enters both proofs}
+
+Think of a conversion at time $T-s$ as having age $s$ when we
+observe the product at time $T$. A source far from the observation
+point can send appreciable product there while using little of
+the reactant near that point. The ratio of the two free heat
+kernels at displacement $y$ is
+\[
+       a^{-m}\exp\left(\frac{\beta |y|^2}{4s}\right).
+\]
+This ratio is unbounded, but it costs reactant to exploit it
+at many ages. In Section~\ref{positive} we sum that cost across
+scales and then rule out a large contribution from the youngest
+ages by an argument on nested cylinders. Section~\ref{infinite}
+controls the more distant past in the whole space.
+
+When the cost is summable we reverse the comparison. In
+Section~\ref{construct} we choose the radius of a contracting
+source so that the product accumulates at the center while the
+reactant loss stays finite. This gives a source as a function
+of space and time. The difficult step is to recover its value
+from the two local concentrations alone. Section~\ref{reconstruct}
+does this by proving that the relevant map is invertible and
+extending the recovered law past the edges of its image.
+
+\subsection{A discrete form of the test}
+
+Define $H(s)=\inf\{v\ge0:B(v)\ge s\}$. Then
+\begin{equation}\label{series}
+ \calI(F)=\infty\quad\Longleftrightarrow\quad
+     \sum_{k\gg1}\left(\frac{H(2^k)}{2^{k\beta} k^{m\beta}}\right)^a=\infty .
+\end{equation}
+Indeed, $H(s)^a=\int_0^\infty av^{a-1}\indicator_{\{B(v)<s\}}\dd v$,
+since the endpoint of the interval has zero measure. Integrate in
+$s$ against $s^{-a}(\log s)^{-m(a-1)}$ from a fixed large value.
+The tail of this weight from $z$ to infinity is comparable to
+$z^{1-a}(\log z)^{-m(a-1)}$. Tonelli's theorem thus gives
+\eqref{test} up to fixed factors and a finite initial contribution.
+On dyadic intervals monotonicity of $H$ bounds the same integral
+between two shifted copies of the series. Multiplication of $1+F$
+by a fixed positive constant leaves convergence unchanged.
+In the upper bound we can therefore replace the envelope by
+$\max(1,C_M)(1+F)$ and write $q=f(c,v)\le F(v)$.

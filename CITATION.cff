@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript. To identify a computation, include the Git revision."
+type: software
+title: "Calculations for A sharp growth criterion for boundedness in a conservative reaction-diffusion system"
+authors:
+  - family-names: Gerstner
+    given-names: Niklas Friedrich
+    orcid: "https://orcid.org/0009-0003-0572-2408"
+repository-code: "https://github.com/Krymonota/reaction-diffusion-bounds"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "A sharp growth criterion for boundedness in a conservative reaction-diffusion system"
+  authors:
+    - family-names: Gerstner
+      given-names: Niklas Friedrich
+      orcid: "https://orcid.org/0009-0003-0572-2408"
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/Krymonota/reaction-diffusion-bounds"

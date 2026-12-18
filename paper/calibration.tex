@@ -1,0 +1,165 @@
+\section{How close is the example to a fixed rate?}\label{calibrate}
+
+For a regular critical envelope we can choose the motion of the shell
+so that the fast mean follows a prescribed function exactly. This gives
+a lower bound on the rate with a fixed shift in the product concentration.
+We then compare two rates at the \emph{same} product concentration to
+measure how much dependence on the reactant remains.
+
+\begin{proposition}\label{cal}
+Suppose $F(v)=\exp S(v)$ for all sufficiently large $v$, where
+\[
+ S(v)=z v^\gamma(\log v)^{-p}(\log\log v)^{-\nu},\qquad z>0.
+\]
+Assume either $p<m-1/(a-1)$, or $p=m-1/(a-1)$ and $\nu<-1/(a-1)$.
+In each setting of the converse in Theorem~\ref{main}, the example
+may be chosen so that for some $C>0$, all $c>0$ and all sufficiently
+large $v$,
+\begin{equation}\label{squeeze}
+      \exp S(v-C)\le\frac{f(c,v)}{\min(1,c)}\le \exp S(v).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $W$ be the inverse of $S$ near infinity. To make
+$G_a(\tau)-W(\tau)$ constant after the switch, replace \eqref{radius}
+by the implicit equation
+\begin{equation}\label{calibrateeq}
+       K_a(R(\tau))=W'(\tau),\qquad
+          K_d(R)=\int_0^\infty \Phi_R(x)\pi_d(x)\dd x .
+\end{equation}
+As in Lemma~\ref{masses},
+\[
+ K_d=C_d R^m\exp(-R/d)(1+O(1/R)),\qquad
+ K_d'/K_d\to-1/d,\qquad |K_d^{(j)}|\le C_j K_d .
+\]
+For the derivative limit split at $R/2+1$ and substitute $x=R+y$
+above it. The moving endpoint terms are exponentially small relative
+to the main mass. After extracting $R^m\exp(-R/d)$, differentiation of
+$(1+y/R)^{m-1}$ costs $O(R^{-2})$ after integration, since the remaining
+weight has finite exponential moments near zero. The outer term after
+extraction is $O(R^{-2})$ with derivative $O(R^{-3})$. Thus $K_a$
+is eventually strictly decreasing to zero.
+
+With $L=\log\tau$ and $Y(L)=\log W(\exp L)$ we have
+\[
+   L=\log z+\gamma Y-p\log Y-\nu\log\log Y .
+\]
+Implicit differentiation gives $Y\sim\beta L$, $Y'=\beta+O(1/L)$
+and $Y^{(j)}=O_j(L^{-j})$ for $j\ge2$. Hence
+\[
+ W'(\tau)\asym\tau^{-1/a}L^{p\beta}(\log L)^{\nu\beta},\qquad
+ \tau W''/W'\to-1/a,\qquad W^{(j+1)}=O_j(W'\tau^{-j}).
+\]
+In particular $W'$ is eventually positive and tends to zero, so
+\eqref{calibrateeq} determines a unique large $R$. Taking logarithms
+and then differentiating the implicit equation gives
+\begin{align*}
+ R&=L+[am-(a-1)p]\log L-(a-1)\nu\log\log L+O(1),\\
+ \tau R'&\to1,\qquad R^{(j)}=O_j(\tau^{-j})\quad(j\ge1).
+\end{align*}
+After the switch the slow mean satisfies
+\[
+              g_1\asym\frac{L^{(a-1)(p-m)}(\log L)^{(a-1)\nu}}{\tau}.
+\]
+It is integrable precisely under the stated alternatives. In
+Lemma~\ref{profiles} and the orientation estimates we may now use
+$g_1\gtrsim 1/(\tau L^{C})$ for some finite $C$. The discarded errors
+still have an extra inverse power of $\tau$ or an exponential in $R$.
+Also $g_a=W'$ dominates $\tau^{-1}L^N$ for every fixed $N$.
+Thus the inverse construction through \eqref{edges} applies.
+
+At the upper edge $s=W(\tau)+O(1)$ and
+$\log q=\tau+\log R-\kappa R/2$. Consequently $W(\log q)=s+O(1)$,
+since $R\sup_{|\sigma-\tau|\le C R}W'(\sigma)=o(1)$.
+At the lower edge $s=W(\rho)+O(1)$ by the uniform exterior estimate
+and $\log q=\rho$. Both edge rates tend to infinity. By \eqref{edges},
+$H_\delta$ therefore acts as the identity on the extended rate at
+all high levels. A bounded shift in either logarithm costs $o(1)$ in
+$W$, since $W'\to0$. Using also $1/2\le h_0(c)/\min(1,c)\le1$, we obtain
+a fixed $C_0$ such that
+\[
+ \left| W\left(\log\frac{h_0(c)P_0(c,s)}{\min(1,c)}\right)-s\right|
+ \le C_0
+\]
+for all $c>0$ and all sufficiently large $s$.
+
+Choose $v_b>C_0+1$ in \eqref{finalrate}. Increase it if necessary so
+that $F(v_b-1)$ dominates the bounded lower range of $P_0$. With
+$s=v-v_b$ the argument of $W$ in the last display is
+$\log(f(c,v)/\min(1,c))$ at high levels. Inverting $W$ now proves
+\eqref{squeeze} with $C=v_b+C_0$.
+\end{proof}
+
+\subsection{Separation of the two edge rates}
+
+For this calibrated construction put
+$A_\phi=\int_{-\infty}^1\phi(y)\dd y>0$. At the same level $s$ let
+$\tau_c$ denote the time parameter at the center and
+$\rho_e=-\log(r_e(s)^2/4)$ the terminal radius parameter. As $s\to\infty$,
+\begin{equation}\label{edgegap}
+ \begin{split}
+ b_+(s)-b_-(s)&\longrightarrow A_\phi,\qquad
+ W(\tau_c)-W(\rho_e)\longrightarrow A_\phi,\\
+ \log\frac{\mathcal Q(b_+(s),s)}{\mathcal Q(b_-(s),s)}
+                       &\sim\frac{A_\phi}{W'(\tau_c)}\longrightarrow\infty .
+ \end{split}
+\end{equation}
+
+To see where the constant comes from, take $x=R+y$ for fixed $y\le1$.
+By \eqref{fluxfrozen},
+\[
+           (B_d^*)'(R+y)\longrightarrow
+           d^{-1}\int_0^\infty\exp(-z/d)\phi(y+z)\dd z .
+\]
+The inner derivative bound in Section~\ref{construct} gives integrated
+absolute contribution $o(1)$ up to $R/2$. On $R/2\le x\le R+1$ it
+gives the integrable shifted majorant $C\exp(y/d)$. The contribution from
+$R+1$ to $\tau^{15}$ is $O(g_d L+1/R)=o(1)$. Since $B_d^*(0)=o(1)$,
+dominated convergence and Tonelli's theorem give
+\[
+ B_d^*(\tau^{15})\longrightarrow
+ \int_0^\infty d^{-1}\exp(-z/d)
+                \int_{-\infty}^{1}\phi(y+z)\dd y\dd z=A_\phi .
+\]
+The same conclusion holds if the upper radius is $\rho^{15}$ and the
+profile is frozen at time $s_0=\rho+15\log\rho$, since
+$R(s_0)+1<\rho^{15}\le s_0^{15}$ for large $\rho$.
+
+Fix the domain and both switches. In physical coordinates let
+$K_d^0=E_d(0,0)+Z_d(0,0)$, using $E_d=0$ on $\R^n$. At the center
+\eqref{frozenapprox} has error $o(1)$. At radius $2\exp(-\rho/2)$
+use the same estimate at $s_0$, where $x(s_0)=\rho^{15}$.
+Replacing $G_d(s_0)$ by $G_d(\rho)$ costs
+$O(g_d(\rho)\log\rho)=o(1)$. Following this physical point all the way
+to time zero costs $O(\rho^{-13})$ by \eqref{transp}. The smooth
+corrections tend to the same constant on the two paths. Thus
+\[
+ \begin{aligned}
+ U_d^+(\tau,x=0)&=G_d(\tau)+K_d^0+o(1),\\
+ U_d^+(t=0,r=2\exp(-\rho/2))&=G_d(\rho)+K_d^0+A_\phi+o(1).
+ \end{aligned}
+\]
+Since $G_1$ has a finite limit, subtracting the slow values gives the
+first limit of \eqref{edgegap}. Equality of the fast values gives the
+second, using $G_a-W=\mathrm{const}$ after the switch.
+
+In particular $\tau_c>\rho_e$ eventually. If $\rho_e/\tau_c$ stayed
+below $1-\epsilon$ along a subsequence for some $\epsilon>0$, then
+$\tau W'(\tau)\to\infty$ would force
+$W(\tau_c)-W(\rho_e)\to\infty$ along it. Thus $\rho_e/\tau_c\to1$.
+Integrating $|W''/W'|=O(1/\tau)$ on this interval gives
+$W'(\sigma)/W'(\tau_c)\to1$ uniformly there. It follows that
+$\tau_c-\rho_e\sim A_\phi/W'(\tau_c)$. The central log rate differs
+from $\tau_c$ by $O(R(\tau_c))$, while the terminal log rate is
+exactly $\rho_e$. Since $R(\tau_c)W'(\tau_c)\to0$, this proves the
+last assertion of \eqref{edgegap}.
+
+Both reactant values belong to the fixed interval $[2,C_*]$. For high
+$s$ the cutoffs in \eqref{finalrate} leave both edge rates unchanged.
+The value at the terminal edge is understood by continuity from the
+open strip. Their ratio therefore diverges at the common product concentration
+$v_b+s$. The shift in \eqref{squeeze} allows this divergence. The
+estimate alone cannot transfer blow-up to a prescribed separated rate,
+since increasing the reaction strengthens consumption and production
+simultaneously.

@@ -1,0 +1,41 @@
+% Compare two times at which the shell lies on opposite sides of a fixed point.
+\begin{figure}[htbp]
+\centering
+\begingroup
+\small
+\setlength{\unitlength}{1mm}
+\begin{picture}(144,39)
+  \newcommand{\radialaxis}[3]{%
+    \put(#1,#2){\vector(1,0){51}}%
+    \put(#1,#2){\circle*{1}}%
+    \put(#1,#2){\makebox(0,0)[t]{\rule{0pt}{4.2mm}$0$}}%
+    \put(#1,#2){\makebox(55,0)[r]{$#3$}}}
+  \newcommand{\shellmark}[2]{%
+    \put(#1,#2){\makebox(0,0){\rule{2.6mm}{3.8mm}}}}
+  \newcommand{\fixedpoint}[2]{%
+    \put(#1,#2){\circle{2.6}}%
+    \put(#1,#2){\circle*{0.9}}}
+  \put(47,36){\makebox(0,0){Physical radius}}
+  \put(113,36){\makebox(0,0){Similarity coordinate}}
+  \put(15,24){\makebox(0,0)[r]{Earlier}}
+  \put(15,7){\makebox(0,0)[r]{Later}}
+  \radialaxis{21}{24}{r} \radialaxis{87}{24}{x}
+  \radialaxis{21}{7}{r}  \radialaxis{87}{7}{x}
+  \shellmark{59}{24} \shellmark{35}{7}
+  \shellmark{113}{24} \shellmark{118}{7}
+  \fixedpoint{43}{24} \fixedpoint{43}{7}
+  \fixedpoint{96}{24} \fixedpoint{131}{7}
+  \put(43,29){\makebox(0,0){$r_0$}}
+  \put(43,12){\makebox(0,0){$r_0$}}
+  \put(113,29){\makebox(0,0){$R(\tau_1)$}}
+  \put(118,12){\makebox(0,0){$R(\tau_2)$}}
+\end{picture}
+\endgroup
+\caption{The same shell at two times, drawn schematically.
+The bar marks $x=R(\tau)$ and the circle marks a fixed physical
+radius $r_0$. As $\tau$ increases, the bar moves inward in $r$
+but slowly outward in $x$. The point $r_0$ overtakes it in the
+$x$ coordinate. After the switch, the preliminary source is
+$4/r_0^2$ once $x\ge R+1$.}
+\label{fig:shell}
+\end{figure}
