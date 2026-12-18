@@ -99,4 +99,4 @@ Separate conversions older than one time unit. Control their contribution using 
 
 ## What was checked
 
-The [Lean proofs](lean/Statement.lean) check the logarithmic tests, the exponential example and the [nested-cylinder estimate](lean/LogTest/Exclusion.lean). The [formalization record](formalization.yaml) lists their assumptions. The [checks](checks/verify.py) verify identities and examples. [Version 1](https://hexagonmath.org/2612.03890v1) derives the estimates from the equations and proves the full growth criterion.
+The [Lean proofs](lean/Statement.lean) check the logarithmic tests, the exponential example and the [nested-cylinder estimate](lean/LogTest/Exclusion.lean). The [formalization record](formalization.yaml) lists their assumptions. The [checks](checks/verify.py) verify identities and examples. The [written proof in version 2](https://hexagonmath.org/2612.03890v2) derives the energy and kernel estimates in Section 2 and proves both implications of Theorem 1.1.
