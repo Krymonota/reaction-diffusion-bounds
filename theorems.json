@@ -6,7 +6,7 @@
     "repository": "https://github.com/Krymonota/reaction-diffusion-bounds",
     "revision": "597cf394acbe97e905b345717a251816fe9769bf"
   },
-  "verification": "The [Lean proofs](lean/Statement.lean) check the logarithmic cutoffs for the integral, including the exponential example in Table 1. The [formalization record](formalization.yaml) states the hypotheses. The [calculations](checks/verify.py) check identities and examples. The implications for solutions of the equations are proved in the paper.",
+  "verification": "The [Lean proofs](lean/Statement.lean) check the logarithmic cutoffs for the integral, including the exponential example in Table 1. The [formalization record](formalization.yaml) states the hypotheses. The [calculations](checks/verify.py) check identities and examples. The [preprint](https://hexagonmath.org/2612.03890v1) proves what these tests imply for solutions of the equations.",
   "results": [
     {
       "id": "growth-test",

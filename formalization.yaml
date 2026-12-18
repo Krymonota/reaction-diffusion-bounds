@@ -17,8 +17,8 @@ sources:
   - title: A sharp growth criterion for boundedness in a conservative reaction-diffusion system
     authors:
       - Niklas Friedrich Gerstner
-    id: https://github.com/Krymonota/reaction-diffusion-bounds/tree/597cf394acbe97e905b345717a251816fe9769bf/paper
-    type: manuscript
+    id: https://hexagonmath.org/2612.03890v1
+    type: preprint
     location: "Section 1.1 and Table 1"
     relationship: formalizes
     note: >

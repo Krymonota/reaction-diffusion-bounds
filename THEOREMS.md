@@ -99,4 +99,4 @@ Separate conversions older than one time unit. Control their contribution using 
 
 ## What was checked
 
-The [Lean proofs](lean/Statement.lean) check the logarithmic cutoffs for the integral, including the exponential example in Table 1. The [formalization record](formalization.yaml) states the hypotheses. The [calculations](checks/verify.py) check identities and examples. The implications for solutions of the equations are proved in the paper.
+The [Lean proofs](lean/Statement.lean) check the logarithmic cutoffs for the integral, including the exponential example in Table 1. The [formalization record](formalization.yaml) states the hypotheses. The [calculations](checks/verify.py) check identities and examples. The [preprint](https://hexagonmath.org/2612.03890v1) proves what these tests imply for solutions of the equations.

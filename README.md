@@ -4,6 +4,8 @@
 
 [Theorems and proof ideas](THEOREMS.md) · [Machine-readable index](theorems.json)
 
+[Hexagon preprint 2612.03890v1](https://hexagonmath.org/2612.03890v1) · 18 December 2026
+
 One substance turns into another. In a closed vessel the total mass
 stays constant. Can the product concentration still become infinite at
 a point?
@@ -127,9 +129,11 @@ the index. Review the summaries and the source revision separately.
 ## Citation and licenses
 
 Niklas Friedrich Gerstner, *A sharp growth criterion for boundedness in
-a conservative reaction-diffusion system*, manuscript, 2026.
+a conservative reaction-diffusion system*,
+[Hexagon 2612.03890v1](https://hexagonmath.org/2612.03890v1), 18 December 2026.
 [Citation metadata](CITATION.cff) includes the author's ORCID.
-When citing a calculation, also give the Git revision.
+The [source revision for v1](https://github.com/Krymonota/reaction-diffusion-bounds/tree/4de74ba3034426aa00cccef119b85e95c35ab0c0)
+includes the calculations and Lean proofs.
 
 The paper, figures, TeX and prose are licensed under
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The code is licensed under
