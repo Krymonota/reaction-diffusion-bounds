@@ -4,9 +4,9 @@
   "title": "A sharp growth criterion for boundedness in a conservative reaction-diffusion system",
   "document": {
     "repository": "https://github.com/Krymonota/reaction-diffusion-bounds",
-    "revision": "597cf394acbe97e905b345717a251816fe9769bf"
+    "revision": "3108b7a14ba15c361fbd1c2da8ce830c11141fb4"
   },
-  "verification": "The [Lean proofs](lean/Statement.lean) check the logarithmic cutoffs for the integral, including the exponential example in Table 1. The [formalization record](formalization.yaml) states the hypotheses. The [calculations](checks/verify.py) check identities and examples. The [preprint](https://hexagonmath.org/2612.03890v1) proves what these tests imply for solutions of the equations.",
+  "verification": "The [Lean proofs](lean/Statement.lean) check the logarithmic tests, the exponential example and the [nested-cylinder estimate](lean/LogTest/Exclusion.lean). The [formalization record](formalization.yaml) lists their assumptions. The [checks](checks/verify.py) verify identities and examples. [Version 1](https://hexagonmath.org/2612.03890v1) derives the estimates from the equations and proves the full growth criterion.",
   "results": [
     {
       "id": "growth-test",

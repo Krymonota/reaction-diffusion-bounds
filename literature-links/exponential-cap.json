@@ -5,7 +5,7 @@
     {
       "type": "latex",
       "uri": "../paper/statement.tex",
-      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "version": "3108b7a14ba15c361fbd1c2da8ce830c11141fb4",
       "sha256": "8824aa87352d4d7713cdb3c1a6861169ea0b688a007f619f3d7ee8048dacb8f0",
       "location": {
         "label": "dimensions"
@@ -17,7 +17,7 @@
     {
       "type": "lean",
       "uri": "../lean",
-      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "version": "3108b7a14ba15c361fbd1c2da8ce830c11141fb4",
       "location": {
         "module": "LogTest",
         "declaration": "LogTest.exponential_cap"

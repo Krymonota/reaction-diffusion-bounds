@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "exclude",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/upper.tex",
+      "version": "3108b7a14ba15c361fbd1c2da8ce830c11141fb4",
+      "sha256": "83c722768354da5a2dd422f1e2e42d408fe685d7c3186dde2fa230b10d2637ab",
+      "location": {
+        "label": "exclude"
+      },
+      "title": "A bound for the contribution of recent sources"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "3108b7a14ba15c361fbd1c2da8ce830c11141fb4",
+      "location": {
+        "module": "LogTest.Exclusion",
+        "declaration": "LogTest.Cylinders.exclude"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "lemma",
+  "status": "partial",
+  "note": "From the kernel and mass hypotheses on nested sets, the proof derives geometric decay of the high-source mass and bounds the target by W + E + 2R. The paper obtains the input estimates from the heat equations, including the terms absorbed into E and R."
+}

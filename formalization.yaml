@@ -3,10 +3,8 @@ version: v0.4
 
 project:
   name: Logarithmic growth tests
-  description: >
-    Convergence of a family of tail integrals at the critical power, with
-    two logarithmic corrections and an application to the exponential
-    envelope.
+  description: Logarithmic integral thresholds and a local estimate for the contribution
+    of high sources on nested cylinders.
   authors:
     - Niklas Friedrich Gerstner
   responsible_maintainers:
@@ -14,16 +12,15 @@ project:
   license: Apache-2.0
 
 sources:
-  - title: A sharp growth criterion for boundedness in a conservative reaction-diffusion system
+  - title: A sharp growth criterion for boundedness in a conservative reaction-diffusion
+      system
     authors:
       - Niklas Friedrich Gerstner
-    id: https://hexagonmath.org/2612.03890v1
-    type: preprint
-    location: "Section 1.1 and Table 1"
+    id: https://github.com/Krymonota/reaction-diffusion-bounds/tree/3108b7a14ba15c361fbd1c2da8ce830c11141fb4/paper
+    type: manuscript
+    location: Section 1.1, Table 1 and the exclusion lemma in Section 2
     relationship: formalizes
-    note: >
-      The alignment entries describe the parts checked in Lean. The source
-      revision is 597cf394acbe97e905b345717a251816fe9769bf.
+    note: The statements below refer to the TeX and Lean sources at 3108b7a14ba15c361fbd1c2da8ce830c11141fb4.
     license: CC-BY-4.0
 
 classification:
@@ -34,10 +31,9 @@ classification:
     - 35K51
 
 status:
-  scope: >
-    The proof compares the original integrand with a model function and
-    makes the logarithmic substitutions on a tail. For the exponential cap
-    it also proves the comparison of log(1 + exp(v²)) with v².
+  scope: The integral tests cover the two logarithmic thresholds and the exponential
+    cap. A separate theorem bounds the contribution at a target point from a measure
+    on nested cylinders, under shell, energy and high-level inequalities.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,63 +44,89 @@ status:
     - declaration: LogTest.test_criterion
       file: lean/LogTest/Comparison.lean
       sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
     - declaration: LogTest.first_cutoff
       file: lean/LogTest/Comparison.lean
       sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
     - declaration: LogTest.exponential_cap
       file: lean/LogTest.lean
       sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: LogTest.Cylinders.exclude
+      file: lean/LogTest/Exclusion.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
 
 automation:
   methods:
     - method: agent
       framework: OpenAI Codex
       tool_setup: Lean 4.37.0 and Mathlib
-      prompting_notes: >
-        The author requested Lean proofs and an explicit account of their
-        scope. Codex developed the comparison and integral arguments and the
-        proof for the exponential cap.
+      prompting_notes: 'The author requested Lean proofs and an explicit account of
+        their scope. Codex developed the comparison and integral arguments and the proof
+        for the exponential cap.
+
+        '
 
 fidelity:
-  divergences: >
-    Divergence is stated as failure of integrability on every tail. The
-    integrands are eventually positive. The formalization takes B as input
-    except in Table 1. The estimates for solutions, the construction of a
-    rate and the whole-space arguments remain in the paper.
+  divergences: Divergence means failure of integrability on every tail. The comparison
+    results take the growth function as input. For the exclusion step, the heat kernel
+    estimates, the energy inequality and the separation of recent sources from older
+    ones are hypotheses. The rest of the boundedness proof and the blow-up construction
+    are on paper.
 
 review:
   status: agent-reviewed
-  notes: >
-    A separate Codex review compared the hypotheses, endpoint inequalities
-    and dimension statement with the manuscript. Lake built the three
-    project modules. Leanchecker replayed them. The axiom report covers the
-    three declarations below.
+  notes: The three earlier tests retain their original hypotheses. The added proof covers
+    the induction over shrinking cylinders and the limit of the potential at the target.
+    The build replays the library and checks the axioms of four declarations.
 
 alignment:
   statements:
-    - source: "Integral (1.3) and the second logarithm in (1.6)"
+    - source: Integral (1.3) and the second logarithm in (1.6)
       lean: LogTest.test_criterion
       module: LogTest.Comparison
       status: partial
-      note: >
-        For a measurable, eventually positive B comparable to the power law
-        with two logarithmic factors, the integral diverges exactly in the
-        stated cases. Here m is any real exponent and a is greater than one.
-    - source: "The logarithmic correction, inequality (1.5)"
+      note: 'For a measurable, eventually positive B comparable to the power law with
+        two logarithmic factors, the integral diverges exactly in the stated cases.
+        Here m is any real exponent and a is greater than one.
+
+        '
+    - source: The logarithmic correction, inequality (1.5)
       lean: LogTest.first_cutoff
       module: LogTest.Comparison
       status: partial
-      note: >
-        The second logarithmic power is zero. Equality at the first cutoff
-        gives a divergent integral.
-    - source: "Table 1, column on integrability at infinity"
+      note: 'The second logarithmic power is zero. Equality at the first cutoff gives
+        a divergent integral.
+
+        '
+    - source: Table 1, column on integrability at infinity
       lean: LogTest.exponential_cap
       module: LogTest
       status: partial
-      note: >
-        For a = 2 and F(v) = exp(v²) the test diverges exactly when the
-        positive integer n is one or two. The conclusion about each rate
-        uses the growth theorem in the paper.
+      note: 'For a = 2 and F(v) = exp(v²) the test diverges exactly when the positive
+        integer n is one or two. The conclusion about each rate uses the growth theorem
+        in the paper.
+
+        '
+    - source: paper/upper.tex, exclude
+      lean: LogTest.Cylinders.exclude
+      module: LogTest.Exclusion
+      status: partial
+      note: From the kernel and mass hypotheses on nested sets, the proof derives geometric
+        decay of the high-source mass and bounds the target by W + E + 2R. The paper
+        obtains the input estimates from the heat equations, including the terms absorbed
+        into E and R.

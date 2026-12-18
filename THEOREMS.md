@@ -99,4 +99,4 @@ Separate conversions older than one time unit. Control their contribution using 
 
 ## What was checked
 
-The [Lean proofs](lean/Statement.lean) check the logarithmic cutoffs for the integral, including the exponential example in Table 1. The [formalization record](formalization.yaml) states the hypotheses. The [calculations](checks/verify.py) check identities and examples. The [preprint](https://hexagonmath.org/2612.03890v1) proves what these tests imply for solutions of the equations.
+The [Lean proofs](lean/Statement.lean) check the logarithmic tests, the exponential example and the [nested-cylinder estimate](lean/LogTest/Exclusion.lean). The [formalization record](formalization.yaml) lists their assumptions. The [checks](checks/verify.py) verify identities and examples. [Version 1](https://hexagonmath.org/2612.03890v1) derives the estimates from the equations and proves the full growth criterion.

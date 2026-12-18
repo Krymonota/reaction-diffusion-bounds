@@ -6,6 +6,8 @@
 
 [Hexagon preprint 2612.03890v1](https://hexagonmath.org/2612.03890v1) · 18 December 2026
 
+The PDF in this repository is the second version. The link above opens the first version on Hexagon.
+
 One substance turns into another. In a closed vessel the total mass
 stays constant. Can the product concentration still become infinite at
 a point?
@@ -46,8 +48,8 @@ are proved in the text.
 
 ## Which part is formal?
 
-[Statement.lean](lean/Statement.lean) lists the three integral tests
-checked in Lean. The [formalization record](formalization.yaml) explains
+[Statement.lean](lean/Statement.lean) lists three integral tests and a local bound
+on recent sources. The [formalization record](formalization.yaml) explains
 the hypotheses and the scope of each result.
 
 | Argument in the paper | Lean declaration | Literature Link |
@@ -55,6 +57,7 @@ the hypotheses and the scope of each result.
 | [Two logarithmic factors](paper/statement.tex) | [`LogTest.test_criterion`](lean/LogTest/Comparison.lean) | [Both thresholds](literature-links/logarithmic-cutoffs.json) |
 | [One logarithmic factor](paper/statement.tex) | [`LogTest.first_cutoff`](lean/LogTest/Comparison.lean) | [First threshold](literature-links/logarithmic-cutoffs.json) |
 | [Table 1](paper/statement.tex) | [`LogTest.exponential_cap`](lean/LogTest.lean) | [Dimension threshold](literature-links/exponential-cap.json) |
+| [Recent high sources](paper/upper.tex) | [`LogTest.Cylinders.exclude`](lean/LogTest/Exclusion.lean) | [Exclusion estimate](literature-links/exclusion.json) |
 
 The [power and logarithm tests](lean/LogTest/Reduced.lean) handle
 both equality cases. The [comparison proof](lean/LogTest/Comparison.lean)
@@ -68,6 +71,13 @@ integral diverges exactly in dimensions one and two. The proof that
 divergence implies boundedness, and the construction when the integral
 converges, are in the paper.
 
+The [local estimate](lean/LogTest/Exclusion.lean) starts with a bound on
+the energy and a bound on the kernel between separated regions. The
+mass of the high sources then decreases geometrically as the cylinders
+shrink. Lean proves that these sources have a bounded contribution at
+the target point. The paper obtains the input estimates from the heat
+equations and completes the proof of boundedness.
+
 Install [elan](https://lean-lang.org/install/) and run
 
 ```sh
@@ -76,10 +86,11 @@ python3 tools/check_lean.py
 ```
 
 The first command downloads dependencies for Lean 4.37.0. The second
-builds the proofs, replays the three modules with `leanchecker` and
-checks that the three statements use only `propext`, `Classical.choice`
-and `Quot.sound`. The [Lake manifest](lean/lake-manifest.json) records
-the dependency revisions.
+builds the proofs, replays all four library modules with `leanchecker` and
+checks the axioms of the four statements listed in
+[Statement.lean](lean/Statement.lean). They use only `propext`,
+`Classical.choice` and `Quot.sound`. The [Lake manifest](lean/lake-manifest.json)
+records the dependency revisions.
 
 ## Rebuilding the paper
 
