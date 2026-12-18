@@ -123,7 +123,7 @@ Another question concerns the geometry of the vessel. Does every smooth bounded
 reflecting domain admit an autonomous example whenever
 $\calI(F)<\infty$?
 
-\section*{Code and verification}
+\section*{Code and verification}\label{proof-checks}
 
 The \href{https://github.com/Krymonota/reaction-diffusion-bounds}{companion
 repository \texttt{Krymonota/reaction-diffusion-bounds}} contains the
@@ -142,24 +142,32 @@ $v^\gamma(\log v)^{-p}(\log\log v)^{-\nu}$. It determines when
 in Table~\ref{dimensions}. The link from the integral to boundedness
 or blow-up is the analytic argument of Theorem~\ref{main}.
 
+One step in that argument has a separate formal proof. In
+Lemma~\ref{exclude}, a large source might be concentrated very
+close to the observation point. The theorem
+\texttt{LogTest.Cylinders.exclude} takes the energy and kernel
+estimates as hypotheses. It proves that the mass of the high
+sources decreases geometrically on the nested cylinders and
+bounds their total contribution at the point. The heat equation
+estimates that supply the hypotheses are proved in Section~2.
+
 The paper, figures and \TeX{} source are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 The code is licensed under the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
 
-\paragraph{Contributions and use of AI.}
-I chose to pursue the mathematical question of how transport and
-reaction constrain one another after it arose in a broader project
-on marine science. I reviewed intermediate results, directed the
-scope of the work, suggested using Lean and asked for independent
-checks and a clearer account of what the result implies for specific rates.
+\paragraph{Contributions and use of AI.}\leavevmode\phantomsection\label{ai-use}%
+This question about transport and reaction grew out of a project
+in marine science. I chose to pursue it and asked for a clear
+distinction between a bound on a class of rates and a conclusion
+about a particular rate. I also asked how the result compared with
+earlier work and which steps could be checked in Lean.
 
-OpenAI Codex, including GPT-6.3 Astra, located prior work, developed
-the arguments and examples, wrote the code and drafted the
-manuscript. Separate runs of Codex checked the proofs, calculations
-and references.
+OpenAI Codex, including GPT-6.3 Astra, developed the proofs and
+examples, searched the literature, wrote the code and drafted the
+paper. Separate Codex runs reviewed the arguments, references and
+calculations.
 
-I read the final manuscript and understand the main results and
-the ideas behind the proofs. I did not independently verify every
-proof step, calculation or line of Lean code. I take responsibility
-for the paper.
+My review of the paper and its revisions focused on the main
+claims and the outline of the argument. I did not check the
+derivations or code in detail.

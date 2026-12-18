@@ -1,4 +1,7 @@
-import LogTest.Comparison
+module
+
+public import LogTest.Comparison
+public import LogTest.Exclusion
 
 /-!
 # The exponential cap in Table 1
@@ -7,7 +10,7 @@ The logarithm of the actual envelope, including the additive one, is
 comparable to a square. Thus the test for a = 2 changes at dimension two.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Real Asymptotics MeasureTheory Filter
 

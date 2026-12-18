@@ -1,4 +1,4 @@
-"""Build the formal proofs, replay them and check the axioms of the listed results."""
+"""Build the formal proofs, replay them and check the axioms of the selected results."""
 
 import subprocess
 from pathlib import Path
@@ -8,6 +8,7 @@ RESULTS = (
     "LogTest.test_criterion",
     "LogTest.first_cutoff",
     "LogTest.exponential_cap",
+    "LogTest.Cylinders.exclude",
 )
 AXIOMS = "[propext, Classical.choice, Quot.sound]"
 
@@ -28,7 +29,7 @@ def main():
     result.check_returncode()
     expected = [f"'{name}' depends on axioms: {AXIOMS}" for name in RESULTS]
     if result.stdout.strip().splitlines() != expected:
-        raise SystemExit("Unexpected axiom report for the listed results.")
+        raise SystemExit("Unexpected axiom report for the selected results.")
 
 
 if __name__ == "__main__":

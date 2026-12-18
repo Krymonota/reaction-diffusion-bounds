@@ -1,4 +1,6 @@
-import LogTest.Reduced
+module
+
+public import LogTest.Reduced
 
 /-!
 # Comparing a general envelope with the model integral
@@ -7,7 +9,7 @@ Two-sided bounds on B control log B on a tail. This is enough even
 when B has jumps. No derivative of the envelope appears in the proof.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 open Real MeasureTheory Set Asymptotics Filter
 open scoped Topology
 namespace LogTest
