@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "test",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/statement.tex",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "sha256": "8824aa87352d4d7713cdb3c1a6861169ea0b688a007f619f3d7ee8048dacb8f0",
+      "location": {
+        "label": "test"
+      },
+      "title": "Integral growth test"
+    },
+    {
+      "type": "latex",
+      "uri": "../paper/statement.tex",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "sha256": "8824aa87352d4d7713cdb3c1a6861169ea0b688a007f619f3d7ee8048dacb8f0",
+      "location": {
+        "label": "p"
+      },
+      "title": "First logarithmic threshold"
+    },
+    {
+      "type": "latex",
+      "uri": "../paper/statement.tex",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "sha256": "8824aa87352d4d7713cdb3c1a6861169ea0b688a007f619f3d7ee8048dacb8f0",
+      "location": {
+        "label": "twolog"
+      },
+      "title": "Second logarithmic threshold"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "location": {
+        "module": "LogTest.Comparison",
+        "declaration": "LogTest.test_criterion"
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "location": {
+        "module": "LogTest.Comparison",
+        "declaration": "LogTest.first_cutoff"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "corollary",
+  "status": "partial",
+  "note": "The formal statements classify divergence for the specified asymptotic envelopes. The implication for boundedness of solutions is the separate analytic theorem."
+}

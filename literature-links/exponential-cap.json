@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "dimensions",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/statement.tex",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "sha256": "8824aa87352d4d7713cdb3c1a6861169ea0b688a007f619f3d7ee8048dacb8f0",
+      "location": {
+        "label": "dimensions"
+      },
+      "title": "The exponential cap at diffusivity ratio two"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "597cf394acbe97e905b345717a251816fe9769bf",
+      "location": {
+        "module": "LogTest",
+        "declaration": "LogTest.exponential_cap"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "theorem",
+  "status": "partial",
+  "note": "Only the dimension threshold for the integral is formalized. The assertions about all rates and a prescribed rate use the arguments in the paper."
+}

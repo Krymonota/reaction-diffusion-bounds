@@ -2,6 +2,8 @@
 
 [Read the paper](paper.pdf) · [TeX source](paper/main.tex) · [Calculations](checks/verify.py) · [Lean](lean/Statement.lean)
 
+[Theorems and proof ideas](THEOREMS.md) · [Machine-readable index](theorems.json)
+
 One substance turns into another. In a closed vessel the total mass
 stays constant. Can the product concentration still become infinite at
 a point?
@@ -43,7 +45,14 @@ are proved in the text.
 ## Which part is formal?
 
 [Statement.lean](lean/Statement.lean) lists the three integral tests
-checked in Lean.
+checked in Lean. The [formalization record](formalization.yaml) explains
+the hypotheses and the scope of each result.
+
+| Argument in the paper | Lean declaration | Literature Link |
+| --- | --- | --- |
+| [Two logarithmic factors](paper/statement.tex) | [`LogTest.test_criterion`](lean/LogTest/Comparison.lean) | [Both thresholds](literature-links/logarithmic-cutoffs.json) |
+| [One logarithmic factor](paper/statement.tex) | [`LogTest.first_cutoff`](lean/LogTest/Comparison.lean) | [First threshold](literature-links/logarithmic-cutoffs.json) |
+| [Table 1](paper/statement.tex) | [`LogTest.exponential_cap`](lean/LogTest.lean) | [Dimension threshold](literature-links/exponential-cap.json) |
 
 The [power and logarithm tests](lean/LogTest/Reduced.lean) handle
 both equality cases. The [comparison proof](lean/LogTest/Comparison.lean)
@@ -90,6 +99,30 @@ For a tagged version, check out that tag and run
 The script writes a source ZIP, a PDF built from that ZIP and their
 checksums to `dist/<tag>/`. The ZIP contains only the TeX files.
 The PDF links to the exact commit. The script publishes nothing.
+
+## Using the theorem index
+
+The [guide](THEOREMS.md) is ready to read. To find the original TeX
+or try a case before seeing its answer, use [theorems.json](https://www.npmjs.com/package/@krymonota/theorems-json)
+with Node.js 24 or later.
+
+```sh
+npm install --global --ignore-scripts @krymonota/theorems-json@1.0.0
+theorems list --locate
+theorems cases growth-test --questions-only
+theorems cases growth-test
+```
+
+After editing [the index](theorems.json), rebuild the guide and run
+the same check as the [GitHub Action](.github/workflows/check.yml).
+
+```sh
+theorems render > THEOREMS.md
+theorems check --guide THEOREMS.md --complete
+```
+
+The check compares each theorem with the local TeX and the guide with
+the index. Review the summaries and the source revision separately.
 
 ## Citation and licenses
 

@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Logarithmic growth tests
+  description: >
+    Convergence of a family of tail integrals at the critical power, with
+    two logarithmic corrections and an application to the exponential
+    envelope.
+  authors:
+    - Niklas Friedrich Gerstner
+  responsible_maintainers:
+    - Niklas Friedrich Gerstner
+  license: Apache-2.0
+
+sources:
+  - title: A sharp growth criterion for boundedness in a conservative reaction-diffusion system
+    authors:
+      - Niklas Friedrich Gerstner
+    id: https://github.com/Krymonota/reaction-diffusion-bounds/tree/597cf394acbe97e905b345717a251816fe9769bf/paper
+    type: manuscript
+    location: "Section 1.1 and Table 1"
+    relationship: formalizes
+    note: >
+      The alignment entries describe the parts checked in Lean. The source
+      revision is 597cf394acbe97e905b345717a251816fe9769bf.
+    license: CC-BY-4.0
+
+classification:
+  msc2020:
+    - 35K57
+    - 35B44
+    - 35B45
+    - 35K51
+
+status:
+  scope: >
+    The proof compares the original integrand with a model function and
+    makes the logarithmic substitutions on a tail. For the exponential cap
+    it also proves the comparison of log(1 + exp(v²)) with v².
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: LogTest.test_criterion
+      file: lean/LogTest/Comparison.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: LogTest.first_cutoff
+      file: lean/LogTest/Comparison.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: LogTest.exponential_cap
+      file: lean/LogTest.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.0 and Mathlib
+      prompting_notes: >
+        The author requested Lean proofs and an explicit account of their
+        scope. Codex developed the comparison and integral arguments and the
+        proof for the exponential cap.
+
+fidelity:
+  divergences: >
+    Divergence is stated as failure of integrability on every tail. The
+    integrands are eventually positive. The formalization takes B as input
+    except in Table 1. The estimates for solutions, the construction of a
+    rate and the whole-space arguments remain in the paper.
+
+review:
+  status: agent-reviewed
+  notes: >
+    A separate Codex review compared the hypotheses, endpoint inequalities
+    and dimension statement with the manuscript. Lake built the three
+    project modules. Leanchecker replayed them. The axiom report covers the
+    three declarations below.
+
+alignment:
+  statements:
+    - source: "Integral (1.3) and the second logarithm in (1.6)"
+      lean: LogTest.test_criterion
+      module: LogTest.Comparison
+      status: partial
+      note: >
+        For a measurable, eventually positive B comparable to the power law
+        with two logarithmic factors, the integral diverges exactly in the
+        stated cases. Here m is any real exponent and a is greater than one.
+    - source: "The logarithmic correction, inequality (1.5)"
+      lean: LogTest.first_cutoff
+      module: LogTest.Comparison
+      status: partial
+      note: >
+        The second logarithmic power is zero. Equality at the first cutoff
+        gives a divergent integral.
+    - source: "Table 1, column on integrability at infinity"
+      lean: LogTest.exponential_cap
+      module: LogTest
+      status: partial
+      note: >
+        For a = 2 and F(v) = exp(v²) the test diverges exactly when the
+        positive integer n is one or two. The conclusion about each rate
+        uses the growth theorem in the paper.
